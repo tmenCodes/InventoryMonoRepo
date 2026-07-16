@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json.schemastore.org/launchsettings.json",
+  "iisSettings": {
+    "windowsAuthentication": false,
+    "anonymousAuthentication": true,
+    "iisExpress": {
+      "applicationUrl": "http://localhost:59762/",
+      "sslPort": 44305
+    }
+  },
+  "profiles": {
+    "IMS.API": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "launchUrl": "swagger",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "https://localhost:7241;http://localhost:5241",
+      "dotnetRunMessages": true
+    },
+    "IIS Express": {
+      "commandName": "IISExpress",
+      "launchBrowser": true,
+      "launchUrl": "swagger",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",    
+        "IMSConnectionString": "Server=localhost;Port=5432;Database=IMSDb;User=postgres;Password=postgres;",
+        "IMSProjectionsConnectionString":"Server=localhost;Port=5432;Database=IMSDbProjections;User=postgres;Password=postgres;",
+          "IMS_DATABASE_URL": "whatupdude;"
+        
+      }
+    },
+    "Docker": {
+      "commandName": "Docker",
+      "launchBrowser": true,
+      "launchUrl": "{Scheme}://{ServiceHost}",
+      "sslPort": 8081,
+      "httpPort": 8080,
+      "publishAllPorts": false,
+      "useSSL": true
+    }
+  },
+  "ConnectionStrings": {
+    "IMSConnectionString": "Server=localhost;Port=5432;Database=IMSDb;User=postgres;Password=postgres;",
+    "IMSProjectionsConnectionString":"Server=localhost;Port=5432;Database=IMSDbProjections;User=postgres;Password=postgres;"
+  }
+}

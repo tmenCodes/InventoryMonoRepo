@@ -1,0 +1,85 @@
+<div class="login-page">
+  <!-- Left: Image Panel -->
+  <div class="login-image-panel">
+    <div class="login-image-overlay">
+      <div class="login-image-brand"><i class="bi bi-flask-fill me-2"></i>Lab Inventory</div>
+      <p class="login-image-tagline">
+        Manage lab supplies, track expiry dates, and stay on top of department inventory — all in
+        one place.
+      </p>
+    </div>
+  </div>
+
+  <!-- Right: Form Panel -->
+  <div class="login-form-panel">
+    <div class="login-card">
+      <div class="login-logo">
+        <img src="flask.png" alt="Lab Inventory" class="login-logo-img" />
+      </div>
+      <h2 class="login-title">Welcome back</h2>
+      <p class="login-subtitle">Sign in to your department account</p>
+
+      <form class="login-form mt-4" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <div class="mb-3 text-start">
+          <label class="login-label" for="loginEmail">Email address</label>
+          <input
+            type="email"
+            id="loginEmail"
+            class="form-control login-input"
+            placeholder="info@department.org"
+            formControlName="email"
+            autocomplete="username"
+          />
+          @if (loginForm.get('email')?.invalid && loginForm.get('email')?.touched) {
+          <div class="login-error">
+            @if (loginForm.get('email')?.hasError('required')) { Email is required }
+            @else { Enter a valid email address }
+          </div>
+          }
+        </div>
+
+        <div class="mb-4 text-start">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <label class="login-label mb-0" for="loginPassword">Password</label>
+            <a href="#" class="login-forgot">Forgot password?</a>
+          </div>
+          <input
+            type="password"
+            id="loginPassword"
+            class="form-control login-input"
+            formControlName="password"
+            autocomplete="current-password"
+          />
+          @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
+          <div class="login-error">Password is required</div>
+          }
+        </div>
+
+        @if (submitError()) {
+        <div class="login-error login-error--banner">
+          <i class="bi bi-exclamation-triangle-fill"></i>
+          <span>{{ submitError() }}</span>
+        </div>
+        }
+
+        <button
+          type="submit"
+          class="btn btn-login w-100"
+          [disabled]="!loginForm.valid || isSubmitting()"
+        >
+          @if (isSubmitting()) {
+          <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Signing in…
+          } @else {
+          <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+          }
+        </button>
+      </form>
+
+      <div class="login-divider"><span>need access?</span></div>
+
+      <p class="login-footer">
+        Contact your <a href="#">system administrator</a> to request an account.
+      </p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,98 @@
+/* ── Navbar shell (matches sidebar navy for a seamless dark frame) ── */
+.site-navbar {
+  background-color: #0f172a;
+}
+
+/* Desktop navbar must start after the fixed 240px sidebar so the two
+   fixed-position elements don't stack on top of each other. */
+.desktop .site-navbar {
+  left: 240px;
+}
+
+/* ── Brand icon (matches the sidebar's flask badge) ────────────── */
+.navbar-brand__icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  color: #fff;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.4);
+}
+
+/* ── Search input group ──────────────────────────────────────── */
+.search-group {
+  width: 400px;
+  transition: width 0.25s ease;
+}
+
+.search-group.search-active {
+  width: 520px; /* ~30% larger than the default 400px */
+}
+
+.search-type-select {
+  max-width: 90px;
+  font-size: 0.82rem;
+  border-radius: 8px 0 0 8px;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  border-color: rgba(255, 255, 255, 0.15);
+  cursor: pointer;
+}
+
+.search-type-select:focus {
+  box-shadow: none;
+
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.search-type-select option {
+  background-color: #1e293b;
+  color: #e2e8f0;
+}
+
+.search-input {
+  font-size: 0.85rem;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #f1f5f9;
+  border-color: rgba(255, 255, 255, 0.15);
+  border-left: none;
+}
+
+.search-input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.search-input:focus {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #f1f5f9;
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: none;
+}
+
+.search-btn {
+  font-size: 0.9rem;
+  color: #93c5fd;
+  background-color: rgba(59, 130, 246, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-left: none;
+  border-radius: 0 8px 8px 0;
+  padding: 0.375rem 0.85rem;
+  transition: background-color 0.15s;
+}
+
+.search-btn:hover {
+  background-color: rgba(59, 130, 246, 0.3);
+  color: #bfdbfe;
+}
+
+/* ── Mobile: full-width ──────────────────────────────────────── */
+@media (max-width: 991px) {
+  .search-group {
+    width: 100%;
+  }
+}

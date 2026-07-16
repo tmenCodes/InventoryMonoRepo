@@ -1,0 +1,303 @@
+<!-- Page Header -->
+<div class="dashboard-header mb-4">
+  <div>
+    <h4 class="dashboard-title">Inventory</h4>
+    <p class="dashboard-subtitle">Browse, filter, and update items</p>
+  </div>
+</div>
+
+@if (isLoading()) {
+<!-- Loading -->
+<div class="inv-loading-state">
+  <div class="spinner-border text-primary" role="status">
+    <span class="visually-hidden">Loading…</span>
+  </div>
+  <p class="mt-3 text-muted small">Loading inventory items…</p>
+</div>
+} @else if (hasError()) {
+<!-- Error -->
+<div class="alert alert-danger d-flex align-items-center gap-2">
+  <i class="bi bi-exclamation-circle-fill"></i>
+  <span>Failed to load inventory items. Please try again.</span>
+</div>
+} @else {
+
+<!-- KPI Stat Cards -->
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3">
+    <div class="stat-card stat-card--primary">
+      <div class="stat-card__icon"><i class="bi bi-box-seam-fill"></i></div>
+      <div class="stat-card__body">
+        <span class="stat-card__value">{{ totalItemCount }}</span>
+        <span class="stat-card__label">Total Items</span>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="stat-card stat-card--success">
+      <div class="stat-card__icon"><i class="bi bi-droplet-fill"></i></div>
+      <div class="stat-card__body">
+        <span class="stat-card__value">{{ itemCountFor('Hematology') }}</span>
+        <span class="stat-card__label">Hematology</span>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="stat-card stat-card--warning">
+      <div class="stat-card__icon"><i class="bi bi-eyedropper"></i></div>
+      <div class="stat-card__body">
+        <span class="stat-card__value">{{ itemCountFor('Chemistry') }}</span>
+        <span class="stat-card__label">Chemistry</span>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="stat-card stat-card--danger">
+      <div class="stat-card__icon"><i class="bi bi-building"></i></div>
+      <div class="stat-card__body">
+        <span class="stat-card__value">{{ itemCountFor('Blood Bank') }}</span>
+        <span class="stat-card__label">Blood Bank</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Items Table -->
+<div class="orders-table-container">
+  <!-- Table toolbar -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <h5 class="fw-bold mb-0">{{ displaydepartmentName }}</h5>
+      <p class="text-muted small mb-0">Click any row to view details and record an update</p>
+    </div>
+    <div class="d-flex gap-2">
+      <div ngbDropdown class="d-inline-block">
+        <button class="btn btn-inv-outline" id="dropdownBasic1" ngbDropdownToggle>
+          <i class="bi bi-funnel me-1"></i>Filter by Department
+        </button>
+        <div ngbDropdownMenu aria-labelledby="dropdownBasic1">
+          @for(dept of dropDownMenuSignal(); track $index) {
+          <div ngbDropdownItem (click)="choiceofDepartment(dept)">{{ dept.displayName }}</div>
+          }
+        </div>
+      </div>
+      <button class="btn btn-inv-ghost" (click)="reload()">
+        <i class="bi bi-arrow-clockwise me-1"></i>Show All
+      </button>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="table-responsive">
+    <table class="table inv-table align-middle">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Status</th>
+          <th>Lot Number</th>
+          <th>Item ID</th>
+          <th>Expiration Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for(item of departmentItems(); track $index) {
+        <tr class="inv-row" (click)="open(content, item)">
+          <td class="inv-name">{{ item.technicalName }}</td>
+          <td>
+            @if(item.isCurrent) {
+            <span class="status-badge status-badge--active">Active</span>
+            } @else {
+            <span class="status-badge status-badge--inactive">Inactive</span>
+            }
+          </td>
+          <td class="text-muted">{{ item.lotNumber }}</td>
+          <td><app-item-id [value]="item.id" /></td>
+          <td [class.inv-expiry-warn]="isExpired(item.expirationDate)">
+            @if(isExpired(item.expirationDate)) {
+            <i class="bi bi-exclamation-triangle-fill me-1"></i>
+            }
+            {{ item.expirationDate | date : 'mediumDate' }}
+          </td>
+        </tr>
+        } @empty {
+        <tr>
+          <td colspan="5" class="text-center text-muted small py-4">
+            No items match this filter.
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+
+}
+
+<!-- ================= MODAL ================= -->
+<ng-template #content let-modal>
+  <div class="modal-header inv-modal-header">
+    <div>
+      <h5 class="modal-title fw-bold mb-0" id="modal-basic-title">Update Item</h5>
+      <p class="inv-modal-subtitle mb-0">Update Item Type and Quantity</p>
+    </div>
+
+    <button
+      type="button"
+      class="btn-close"
+      aria-label="Close"
+      (click)="modal.dismiss('Cross click')"
+    ></button>
+  </div>
+
+  <div class="modal-body">
+    <form [formGroup]="ItemQuantityProjections" (ngSubmit)="requestConfirmation()">
+      <!-- Section: Item Details -->
+      <div class="inv-section-label">Item Details</div>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label class="inv-label" for="invDisplayName">Item Name</label>
+          <input
+            type="text"
+            id="invDisplayName"
+            class="form-control inv-readonly"
+            placeholder="Enter product name"
+            formControlName="displayName"
+          />
+        </div>
+
+        <div class="col-12">
+          <label class="inv-label" for="invItemId">Item ID</label>
+          <input
+            type="text"
+            id="invItemId"
+            class="form-control inv-readonly inv-id-input"
+            placeholder="Enter product ID"
+            formControlName="itemId"
+            [title]="ItemQuantityProjections.getRawValue().itemId"
+          />
+        </div>
+
+        <div class="col-md-6">
+          <label class="inv-label" for="invDepartmentName">Department Name</label>
+          <input
+            type="string"
+            id="invDepartmentName"
+            class="form-control inv-readonly"
+            placeholder="Enter order value"
+            formControlName="departmentName"
+          />
+        </div>
+
+        <div class="col-md-6">
+          <label class="inv-label" for="invCountPerShippingBox">Count Per Box</label>
+          <input
+            type="number"
+            id="invCountPerShippingBox"
+            class="form-control inv-readonly"
+            placeholder="Enter order value"
+            formControlName="countPerShippingBox"
+          />
+        </div>
+
+        <div class="col-md-6">
+          <label class="inv-label" for="invCurrentQuantity">Current Quantity</label>
+          <input
+            type="number"
+            id="invCurrentQuantity"
+            class="form-control inv-readonly text-success"
+            placeholder="Enter quantity"
+            formControlName="currentQuantity"
+          />
+        </div>
+
+        <div class="col-md-6">
+          <label class="inv-label" for="invWarningThreshold">Warning Quantity</label>
+          <input
+            type="number"
+            id="invWarningThreshold"
+            class="form-control inv-readonly text-danger"
+            placeholder="Warning Value"
+            formControlName="warningThreshold"
+          />
+        </div>
+
+        <div class="col-md-6">
+          <label class="inv-label" for="invLastReceived">Last Received</label>
+          <input
+            type="string"
+            id="invLastReceived"
+            class="form-control inv-readonly"
+            placeholder="------"
+            formControlName="lastReceived"
+          />
+        </div>
+
+        <div class="col-md-6">
+          <label class="inv-label" for="invLastUsed">Last Used</label>
+          <input
+            type="string"
+            id="invLastUsed"
+            class="form-control inv-readonly"
+            placeholder="------"
+            formControlName="lastUsed"
+          />
+        </div>
+      </div>
+
+      @if (!confirming()) {
+      <!-- Section: Record Update -->
+      <div class="inv-section-label">Record Update</div>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label class="inv-label inv-label--required" for="invItemType">Update Item Type</label>
+          <select id="invItemType" class="form-select" formControlName="itemType">
+            <option value="" disabled>Select Item Type</option>
+            <option value="ItemReceived">Item Received</option>
+            <option value="ItemUsed">Item Used</option>
+          </select>
+        </div>
+
+        <div class="col-md-6">
+          <label class="inv-label inv-label--required" for="invUpdateQuantity">New Quantity</label>
+          <input
+            type="number"
+            id="invUpdateQuantity"
+            class="form-control"
+            placeholder="------"
+            formControlName="updateQuantity"
+          />
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-end pt-2" style="border-top: 1px solid #edf2f7">
+        <button class="btn btn-inv-ghost me-2" type="button" (click)="modal.dismiss('Cross click')">
+          Cancel
+        </button>
+        <button class="btn inv-save-btn" [disabled]="!ItemQuantityProjections.valid" type="submit">
+          <i class="bi bi-check-lg me-1"></i>Review Update
+        </button>
+      </div>
+      } @else {
+      <!-- Section: Confirm -->
+      <div class="inv-section-label">Confirm Update</div>
+      <div class="inv-confirm-box mb-3">
+        <p class="mb-1">
+          Record <strong>{{ selectedTypeLabel }}</strong> of
+          <strong>{{ ItemQuantityProjections.getRawValue().updateQuantity }}</strong> units for
+          <strong>{{ ItemQuantityProjections.getRawValue().displayName }}</strong>?
+        </p>
+        <p class="text-muted small mb-0">This updates the item's current quantity immediately.</p>
+      </div>
+
+      <div class="d-flex justify-content-end pt-2" style="border-top: 1px solid #edf2f7">
+        <button class="btn btn-inv-ghost me-2" type="button" (click)="backToEdit()">
+          <i class="bi bi-arrow-left me-1"></i>Back
+        </button>
+        <button class="btn inv-save-btn" type="button" (click)="onSubmit()">
+          <i class="bi bi-check-lg me-1"></i>Confirm &amp; Save
+        </button>
+      </div>
+      }
+    </form>
+  </div>
+</ng-template>

@@ -1,0 +1,17 @@
+<span class="item-id">
+  <span class="item-id__value text-muted">{{ value() }}</span>
+  <span class="item-id__copy-wrap">
+    <button
+      type="button"
+      class="item-id__copy"
+      [class.item-id__copy--done]="copied()"
+      [title]="copied() ? 'Copied!' : 'Copy item ID'"
+      (click)="copy($event)"
+    >
+      <i class="bi" [class.bi-clipboard]="!copied()" [class.bi-clipboard-check]="copied()"></i>
+    </button>
+    @if (copied()) {
+    <span class="item-id__toast">Copied!</span>
+    }
+  </span>
+</span>

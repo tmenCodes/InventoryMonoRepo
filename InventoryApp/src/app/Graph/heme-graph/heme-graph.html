@@ -1,0 +1,67 @@
+<div class="row g-3 mb-3">
+  <div class="col-md-6">
+    <div class="card p-3 h-100">
+      <div class="d-flex justify-content-between align-items-center">
+        <h5><i class="bi bi-pie-chart-fill"></i>Item Status Overview</h5>
+      </div>
+      <div class="chart-canvas-wrapper">
+        <canvas #PieChart>{{ pieChart }}</canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card p-3 h-100">
+      <div class="d-flex justify-content-between align-items-center">
+        <h5><i class="bi bi-exclamation-triangle-fill"></i>Low Heme Items</h5>
+        <a routerLink="/inventory" class="card-link">See All</a>
+      </div>
+
+      @if (warningItems.length) {
+        @for(item of warningItems; track item.itemId) {
+          <div class="low-item d-flex align-items-center justify-content-between mt-3">
+            <div>
+              <p class="mb-0">{{ item.displayName }}</p>
+              <small>{{ item.currentQuantity }} / {{ item.warningThreshold }} threshold</small>
+            </div>
+            <span class="low-item__badge" [class.low-item__badge--critical]="isCritical(item)">
+              {{ isCritical(item) ? 'Critical' : 'Warning' }}
+            </span>
+          </div>
+        }
+      } @else {
+        <div class="low-item__empty mt-3">
+          <i class="bi bi-check-circle-fill"></i>
+          <p class="mb-0">All items are above threshold.</p>
+        </div>
+      }
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-12">
+    <div class="card p-3 h-100">
+      <div class="d-flex justify-content-between">
+        <h5><i class="bi bi-bar-chart-fill"></i>All Items for Heme</h5>
+      </div>
+      <div class="chart-canvas-wrapper">
+        <canvas #BarChart>{{ chart }}</canvas>
+      </div>
+      <div class="chart-legend">
+        <span class="chart-legend__item">
+          <span class="chart-legend__swatch chart-legend__swatch--safe"></span>Safe
+        </span>
+        <span class="chart-legend__item">
+          <span class="chart-legend__swatch chart-legend__swatch--warning"></span>At/below warning
+        </span>
+        <span class="chart-legend__item">
+          <span class="chart-legend__swatch chart-legend__swatch--critical"></span>At/below critical
+        </span>
+        <span class="chart-legend__item">
+          <span class="chart-legend__marker"></span>Warning threshold
+        </span>
+      </div>
+    </div>
+  </div>
+</div>

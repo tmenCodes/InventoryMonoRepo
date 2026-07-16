@@ -1,0 +1,92 @@
+<div class="search-page">
+  <!-- Header -->
+  <div class="search-header mb-4">
+    @if (query$ | async; as q) {
+      <h4 class="search-title">
+        Results for <span class="search-query">"{{ q }}"</span>
+      </h4>
+      @if (type$ | async; as t) {
+        <p class="search-filter-label">
+          <i class="bi bi-funnel me-1"></i>Filtered by: <strong>{{ typeLabels[t] }}</strong>
+        </p>
+      }
+    }
+  </div>
+
+  @if (results$ | async; as state) {
+    <!-- Loading -->
+    @if (state.isLoading) {
+      <div class="search-loading">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Searching...</span>
+        </div>
+        <p class="mt-2 text-muted">Searching across all departments...</p>
+      </div>
+    }
+
+    <!-- Error -->
+    @if (state.error) {
+      <div class="alert alert-danger d-flex align-items-center gap-2">
+        <i class="bi bi-exclamation-circle-fill"></i>
+        <span>Failed to load results. Please try again.</span>
+      </div>
+    }
+
+    <!-- Results -->
+    @if (!state.isLoading && !state.error) {
+      @if (state.value?.length === 0) {
+        <div class="search-empty">
+          <i class="bi bi-search fs-1 text-muted"></i>
+          <p class="mt-3 text-muted">No items found matching your search.</p>
+        </div>
+      } @else {
+        <p class="result-count text-muted mb-3">
+          {{ state.value?.length }} result{{ state.value!.length === 1 ? '' : 's' }} found
+        </p>
+
+        <div class="result-list">
+          @for (result of state.value; track result.item.id) {
+            <div class="result-card">
+              <div class="result-card__left">
+                <div class="result-card__name">{{ result.item.displayName }}</div>
+                <div class="result-card__meta">
+                  <span class="meta-badge meta-badge--dept">
+                    <i class="bi bi-building"></i> {{ result.department.displayName }}
+                  </span>
+                  <span class="meta-badge">
+                    <i class="bi bi-upc-scan"></i> Lot: {{ result.item.lotNumber }}
+                  </span>
+                  @if (result.item.isNew) {
+                    <span class="meta-badge meta-badge--new">New</span>
+                  }
+                  @if (!result.item.isCurrent) {
+                    <span class="meta-badge meta-badge--inactive">Inactive</span>
+                  }
+                </div>
+                @if (result.item.description) {
+                  <p class="result-card__desc">{{ result.item.description }}</p>
+                }
+              </div>
+              <div class="result-card__right">
+                @if (result.item.expirationDate) {
+                  <div class="result-card__expiry">
+                    <i class="bi bi-calendar3"></i>
+                    Exp: {{ result.item.expirationDate | date: 'mediumDate' }}
+                  </div>
+                }
+                <div class="result-card__thresholds">
+                  <span class="threshold threshold--warn">
+                    <i class="bi bi-exclamation-triangle"></i> {{ result.item.warning }}
+                  </span>
+                  <span class="threshold threshold--crit">
+                    <i class="bi bi-x-octagon"></i> {{ result.item.critical }}
+                  </span>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    }
+  }
+</div>

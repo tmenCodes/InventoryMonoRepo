@@ -1,0 +1,51 @@
+<div class="sidebar">
+  <!-- Brand -->
+  <div class="sidebar-brand">
+    <div class="sidebar-brand__icon">
+      <i class="bi bi-flask-fill"></i>
+    </div>
+    <span class="sidebar-brand__name">Lab Inventory</span>
+  </div>
+
+  <!-- Main navigation -->
+  <nav class="sidebar-nav">
+    <div class="sidebar-nav__label">Main</div>
+    @for (item of mainItems; track item.path) {
+    <a
+      class="sidebar-link"
+      [routerLink]="item.path"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: !!item.exact }"
+    >
+      <i class="bi {{ item.icon }}"></i><span>{{ item.label }}</span>
+    </a>
+    }
+
+    <div class="sidebar-nav__label mt-3">System</div>
+    @for (item of systemItems; track item.path) {
+    <a class="sidebar-link" [routerLink]="item.path" routerLinkActive="active">
+      <i class="bi {{ item.icon }}"></i><span>{{ item.label }}</span>
+    </a>
+    }
+  </nav>
+
+  <!-- User profile + logout -->
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="sidebar-user__avatar">
+        <img src="flask.png" alt="Lab Admin avatar" class="sidebar-user__avatar-img" />
+      </div>
+      <div class="sidebar-user__info">
+        <span class="sidebar-user__name">Lab Admin</span>
+        <span class="sidebar-user__role">Chemistry Dept.</span>
+      </div>
+    </div>
+    <a
+      class="sidebar-link sidebar-link--logout"
+      [routerLink]="loginItem.path"
+      routerLinkActive="active"
+    >
+      <i class="bi {{ loginItem.icon }}"></i><span>{{ loginItem.label }}</span>
+    </a>
+  </div>
+</div>

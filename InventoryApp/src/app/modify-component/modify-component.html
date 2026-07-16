@@ -1,0 +1,247 @@
+<!-- Page Header -->
+<div class="dashboard-header mb-4">
+  <div>
+    <h4 class="dashboard-title">Modify Items</h4>
+    <p class="dashboard-subtitle">Select a row to modify technical information</p>
+  </div>
+</div>
+
+@if (isLoading()) {
+<!-- Loading -->
+<div class="inv-loading-state">
+  <div class="spinner-border text-primary" role="status">
+    <span class="visually-hidden">Loading…</span>
+  </div>
+  <p class="mt-3 text-muted small">Loading items…</p>
+</div>
+} @else if (hasError()) {
+<!-- Error -->
+<div class="alert alert-danger d-flex align-items-center gap-2">
+  <i class="bi bi-exclamation-circle-fill"></i>
+  <span>Failed to load items. Please try again.</span>
+</div>
+} @else {
+
+<!-- Items Table -->
+<div class="orders-table-container">
+  <!-- Toolbar -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <h5 class="fw-bold mb-0">{{ displaydepartmentName }}</h5>
+      <p class="text-muted small mb-0">Click any row to open the edit panel</p>
+    </div>
+    <div class="d-flex gap-2">
+      <div ngbDropdown class="d-inline-block">
+        <button class="btn btn-inv-outline" id="modifyDropdown" ngbDropdownToggle>
+          <i class="bi bi-funnel me-1"></i>Filter by Department
+        </button>
+        <div ngbDropdownMenu aria-labelledby="modifyDropdown">
+          @for(dept of dropDownMenuSignal(); track $index) {
+          <div ngbDropdownItem (click)="choiceofDepartment(dept)">{{ dept.displayName }}</div>
+          }
+        </div>
+      </div>
+      <button class="btn btn-inv-ghost" (click)="reload()">
+        <i class="bi bi-arrow-clockwise me-1"></i>Show All
+      </button>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="table-responsive">
+    <table class="table inv-table align-middle">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Status</th>
+          <th>Lot Number</th>
+          <th>Item ID</th>
+          <th>Expiration Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for(item of pagedItems(); track $index) {
+        <tr class="inv-row" (click)="open(content, item)">
+          <td class="inv-name">{{ item.technicalName }}</td>
+          <td>
+            @if(item.isCurrent) {
+            <span class="status-badge status-badge--active">Active</span>
+            } @else {
+            <span class="status-badge status-badge--inactive">Inactive</span>
+            }
+          </td>
+          <td class="text-muted">{{ item.lotNumber }}</td>
+          <td><app-item-id [value]="item.id" /></td>
+          <td [class.inv-expiry-warn]="isExpired(item.expirationDate)">
+            @if(isExpired(item.expirationDate)) {
+            <i class="bi bi-exclamation-triangle-fill me-1"></i>
+            }
+            {{ item.expirationDate | date : 'mediumDate' }}
+          </td>
+        </tr>
+        } @empty {
+        <tr>
+          <td colspan="5" class="text-center text-muted small py-4">No items match this filter.</td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  <div
+    class="d-flex justify-content-between align-items-center mt-3 pt-2"
+    style="border-top: 1px solid #f0f4f8"
+  >
+    <button
+      class="btn btn-inv-ghost btn-sm"
+      type="button"
+      [disabled]="currentPage() <= 1"
+      (click)="previousPage()"
+    >
+      <i class="bi bi-chevron-left me-1"></i>Previous
+    </button>
+    <span class="text-muted small">Page {{ currentPage() }} of {{ totalPages() }}</span>
+    <button
+      class="btn btn-inv-ghost btn-sm"
+      type="button"
+      [disabled]="currentPage() >= totalPages()"
+      (click)="nextPage()"
+    >
+      Next<i class="bi bi-chevron-right ms-1"></i>
+    </button>
+  </div>
+</div>
+
+}
+
+<!-- ================= MODAL ================= -->
+<ng-template #content let-modal>
+  <div class="inv-modal-header modal-header">
+    <div>
+      <h5 class="modal-title fw-bold mb-0">Update Item</h5>
+      <p class="inv-modal-subtitle mb-0">Edit the fields below and save changes</p>
+    </div>
+    <button
+      type="button"
+      class="btn-close"
+      aria-label="Close"
+      (click)="modal.dismiss('Cross click')"
+    ></button>
+  </div>
+
+  <div class="modal-body">
+    <form [formGroup]="ItemDTO" (ngSubmit)="requestConfirmation()">
+      <!-- Section: Identity -->
+      <div class="inv-section-label">Item Identity</div>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label class="inv-label">Display Name</label>
+          <input
+            type="text"
+            class="form-control inv-readonly"
+            placeholder="Display name"
+            formControlName="displayName"
+          />
+        </div>
+      </div>
+      <div class="row g-3 mb-3">
+        <div class="col-12">
+          <label class="inv-label">Item ID</label>
+          <input
+            type="text"
+            class="form-control inv-readonly inv-id-input"
+            placeholder="Item ID"
+            formControlName="id"
+            [title]="ItemDTO.getRawValue().id"
+          />
+        </div>
+      </div>
+
+      <!-- Section: Thresholds -->
+      <div class="inv-section-label">Quantity Thresholds</div>
+      <div class="row g-3 mb-3">
+        <div class="col-md-4">
+          <label class="inv-label">Count Per Box</label>
+          <input
+            type="number"
+            class="form-control"
+            placeholder="0"
+            formControlName="countPerShippingBox"
+          />
+        </div>
+        <div class="col-md-4">
+          <label class="inv-label">Warning Threshold</label>
+          <input
+            type="number"
+            class="form-control mod-input--warning"
+            placeholder="0"
+            formControlName="warning"
+          />
+        </div>
+        <div class="col-md-4">
+          <label class="inv-label">Critical Threshold</label>
+          <input
+            type="number"
+            class="form-control mod-input--danger"
+            placeholder="0"
+            formControlName="critical"
+          />
+          @if (ItemDTO.hasError('thresholdOrder') && (ItemDTO.get('critical')?.touched ||
+          ItemDTO.get('warning')?.touched)) {
+          <div class="mod-error">Can't be higher than the warning threshold</div>
+          }
+        </div>
+      </div>
+
+      <!-- Section: Status -->
+      <div class="inv-section-label">Item Status</div>
+      <div class="d-flex gap-4 mb-3">
+        <div class="mod-toggle">
+          <input
+            class="form-check-input"
+            type="checkbox"
+            id="modIsCurrent"
+            formControlName="isCurrent"
+          />
+          <label class="form-check-label" for="modIsCurrent">Current Item</label>
+        </div>
+        <div class="mod-toggle">
+          <input class="form-check-input" type="checkbox" id="modIsNew" formControlName="isNew" />
+          <label class="form-check-label" for="modIsNew">New Item</label>
+        </div>
+      </div>
+
+      @if (confirming()) {
+      <div class="mod-confirm-box mb-3">
+        <p class="mb-1">
+          Save changes to <strong>{{ ItemDTO.getRawValue().displayName }}</strong>?
+        </p>
+        <p class="text-muted small mb-0">
+          Warning: <strong>{{ ItemDTO.getRawValue().warning }}</strong> &middot; Critical:
+          <strong>{{ ItemDTO.getRawValue().critical }}</strong> &middot; Count/Box:
+          <strong>{{ ItemDTO.getRawValue().countPerShippingBox }}</strong>
+        </p>
+      </div>
+      }
+
+      <div class="d-flex justify-content-end pt-2" style="border-top: 1px solid #edf2f7">
+        @if (!confirming()) {
+        <button class="btn btn-inv-ghost me-2" type="button" (click)="modal.dismiss('Cross click')">
+          Cancel
+        </button>
+        <button class="btn mod-save-btn" [disabled]="!ItemDTO.valid" type="submit">
+          <i class="bi bi-check-lg me-1"></i>Review Changes
+        </button>
+        } @else {
+        <button class="btn btn-inv-ghost me-2" type="button" (click)="backToEdit()">
+          <i class="bi bi-arrow-left me-1"></i>Back
+        </button>
+        <button class="btn mod-save-btn" type="button" (click)="onSubmit(modal)">
+          <i class="bi bi-check-lg me-1"></i>Confirm &amp; Save
+        </button>
+        }
+      </div>
+    </form>
+  </div>
+</ng-template>

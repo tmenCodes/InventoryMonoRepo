@@ -1,0 +1,159 @@
+<!-- Page Header -->
+<div class="dashboard-header mb-4">
+  <div>
+    <h4 class="dashboard-title">Archive</h4>
+    <p class="dashboard-subtitle">Items that have expired</p>
+  </div>
+</div>
+
+@if (isLoading()) {
+<!-- Loading -->
+<div class="archive-loading">
+  <div class="spinner-border text-danger" role="status">
+    <span class="visually-hidden">Loading…</span>
+  </div>
+  <p class="mt-3 text-muted small">Fetching expired items across all departments…</p>
+</div>
+
+} @else if (hasError()) {
+<!-- Error -->
+<div class="alert alert-danger d-flex align-items-center gap-2">
+  <i class="bi bi-exclamation-circle-fill"></i>
+  <span>Failed to load expired items. Please try again.</span>
+</div>
+
+} @else {
+<!-- Content -->
+
+<!-- KPI Stat Cards -->
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3">
+    <div class="stat-card stat-card--danger">
+      <div class="stat-card__icon"><i class="bi bi-calendar-x-fill"></i></div>
+      <div class="stat-card__body">
+        <span class="stat-card__value">{{ totalExpired }}</span>
+        <span class="stat-card__label">Expired Items</span>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="stat-card stat-card--success">
+      <div class="stat-card__icon"><i class="bi bi-droplet-fill"></i></div>
+      <div class="stat-card__body">
+        <span class="stat-card__value">{{ expiredCountFor('Hematology') }}</span>
+        <span class="stat-card__label">Hematology</span>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="stat-card stat-card--warning">
+      <div class="stat-card__icon"><i class="bi bi-eyedropper"></i></div>
+      <div class="stat-card__body">
+        <span class="stat-card__value">{{ expiredCountFor('Chemistry') }}</span>
+        <span class="stat-card__label">Chemistry</span>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="stat-card stat-card--primary">
+      <div class="stat-card__icon"><i class="bi bi-building"></i></div>
+      <div class="stat-card__body">
+        <span class="stat-card__value">{{ expiredCountFor('Blood Bank') }}</span>
+        <span class="stat-card__label">Blood Bank</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Empty State -->
+@if (totalExpired === 0) {
+<div class="archive-empty">
+  <i class="bi bi-check-circle-fill text-success" style="font-size: 3rem"></i>
+  <p class="mt-3 fw-semibold fs-5 mb-1">No expired items found</p>
+  <p class="text-muted small">All items across all departments are within their valid dates.</p>
+</div>
+} @else {
+
+<!-- Chart Card -->
+<!-- <div class="chart-card mb-4">
+  <div class="chart-card__header">
+    <div class="chart-card__title">
+      <i class="bi bi-bar-chart-fill" style="color: #ef4444;"></i>
+      Expired Items by Department
+    </div>
+    <span class="chart-card__badge">Expiry Overview</span>
+  </div>
+  <div class="chart-card__body">
+    <canvas #expiredChart></canvas>
+  </div>
+</div> -->
+
+<!-- Expired Items Table -->
+<div class="orders-table-container">
+  <!-- Table toolbar -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <h5 class="fw-bold mb-0">{{ displaydepartmentName }}</h5>
+      <p class="text-muted small mb-0">All expired items past their expiration date</p>
+    </div>
+    <div class="d-flex gap-2">
+      <div ngbDropdown class="d-inline-block">
+        <button class="btn btn-inv-outline" id="dropdownBasic1" ngbDropdownToggle>
+          <i class="bi bi-funnel me-1"></i>Filter by Department
+        </button>
+        <div ngbDropdownMenu aria-labelledby="dropdownBasic1">
+          @for(dept of dropDownMenuSignal(); track $index) {
+          <div ngbDropdownItem (click)="choiceofDepartment(dept)">{{ dept.displayName }}</div>
+          }
+        </div>
+      </div>
+      <button class="btn btn-inv-ghost" (click)="reload()">
+        <i class="bi bi-arrow-clockwise me-1"></i>Show All
+      </button>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table inv-table align-middle">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Status</th>
+          <th>Lot Number</th>
+          <th>Item ID</th>
+          <th>Expiration Date</th>
+          <th>Days Expired</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of expiredItems(); track item.id) {
+        <tr class="inv-row">
+          <td class="inv-name">{{ item.technicalName }}</td>
+          <td>
+            @if(item.isCurrent) {
+            <span class="status-badge status-badge--active">Active</span>
+            } @else {
+            <span class="status-badge status-badge--inactive">Inactive</span>
+            }
+          </td>
+          <td class="text-muted">{{ item.lotNumber }}</td>
+          <td><app-item-id [value]="item.id" /></td>
+          <td class="inv-expiry-warn">
+            <i class="bi bi-exclamation-triangle-fill me-1"></i>
+            {{ item.expirationDate | date : 'mediumDate' }}
+          </td>
+          <td>
+            <span class="days-badge">{{ daysExpired(item.expirationDate!) }}d ago</span>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+
+}
+<!-- end @else totalExpired -->
+
+}
+<!-- end @if/else chain -->

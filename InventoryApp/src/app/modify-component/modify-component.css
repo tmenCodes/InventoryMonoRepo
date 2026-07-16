@@ -1,0 +1,256 @@
+/* ── Page Header ─────────────────────────────────────────────── */
+.dashboard-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  border-bottom: 1px solid #e5e9f0;
+  padding-bottom: 0.75rem;
+}
+
+.dashboard-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1a202c;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.dashboard-subtitle {
+  font-size: 0.85rem;
+  color: #718096;
+  margin: 0;
+}
+
+/* ── Table container ─────────────────────────────────────────── */
+.orders-table-container {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid #edf2f7;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
+}
+
+/* ── Toolbar buttons ─────────────────────────────────────────── */
+.btn-inv-outline {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #3b82f6;
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+  border-radius: 8px;
+  padding: 0.45rem 0.9rem;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.btn-inv-outline:hover {
+  background: #dbeafe;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+
+.btn-inv-ghost {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #64748b;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  border-radius: 8px;
+  padding: 0.45rem 0.9rem;
+  transition: background 0.15s;
+}
+
+.btn-inv-ghost:hover {
+  background: #f8fafc;
+  color: #1a202c;
+}
+
+/* ── Table ───────────────────────────────────────────────────── */
+.inv-table thead th {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #718096;
+  border-bottom: 2px solid #edf2f7;
+  padding: 0.6rem 0.75rem;
+}
+
+.inv-table tbody td {
+  padding: 0.75rem;
+  font-size: 0.88rem;
+  color: #2d3748;
+  border-bottom: 1px solid #f7fafc;
+}
+
+.inv-row {
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.inv-row:hover {
+  background: #f8faff;
+}
+
+.inv-name {
+  font-weight: 600;
+  color: #1a202c;
+}
+
+.inv-id {
+  font-size: 0.78rem;
+  color: #718096;
+}
+
+/* ── Status badges ───────────────────────────────────────────── */
+.status-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.status-badge--active {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.status-badge--inactive {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+/* ── Expiry warning ──────────────────────────────────────────── */
+.inv-expiry-warn {
+  color: #ef4444;
+  font-weight: 600;
+}
+
+/* ── Loading state ──────────────────────────────────────────── */
+.inv-loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 0;
+  color: #718096;
+}
+
+/* ── Modal ───────────────────────────────────────────────────── */
+.inv-modal-header {
+  border-bottom: 1px solid #edf2f7;
+  padding: 1.1rem 1.5rem;
+  background: #fafbfc;
+}
+
+.inv-modal-subtitle {
+  font-size: 0.82rem;
+  color: #718096;
+  margin-top: 0.1rem;
+}
+
+.inv-section-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #718096;
+  margin-bottom: 0.6rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid #edf2f7;
+}
+
+.inv-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #4a5568;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.inv-readonly {
+  background: #f8fafc;
+  color: #718096;
+  font-size: 0.85rem;
+}
+
+.inv-id-input {
+  font-size: 0.82rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* ── Threshold input accents ─────────────────────────────────── */
+.mod-input--warning:focus {
+  border-color: #fcd34d;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.12);
+}
+
+.mod-input--danger:focus {
+  border-color: #fca5a5;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
+}
+
+.mod-error {
+  font-size: 0.78rem;
+  color: #ef4444;
+  margin-top: 0.3rem;
+}
+
+/* ── Confirm step ───────────────────────────────────────────── */
+.mod-confirm-box {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+  font-size: 0.9rem;
+  color: #1e3a8a;
+}
+
+/* ── Status toggles ──────────────────────────────────────────── */
+.mod-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  color: #2d3748;
+  font-weight: 500;
+}
+
+.mod-toggle .form-check-input {
+  width: 1rem;
+  height: 1rem;
+  border-color: #cbd5e0;
+  cursor: pointer;
+}
+
+.mod-toggle .form-check-input:checked {
+  background-color: #3b82f6;
+  border-color: #3b82f6;
+}
+
+/* ── Save button ─────────────────────────────────────────────── */
+.mod-save-btn {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 1.2rem;
+  transition: opacity 0.15s, transform 0.15s;
+}
+
+.mod-save-btn:hover:not(:disabled) {
+  opacity: 0.92;
+  transform: translateY(-1px);
+  color: #fff;
+}
+
+.mod-save-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

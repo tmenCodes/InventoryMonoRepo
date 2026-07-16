@@ -1,0 +1,257 @@
+<!-- Page Header -->
+<div class="dashboard-header mb-4">
+  <div>
+    <h4 class="dashboard-title">Orders</h4>
+    <p class="dashboard-subtitle">Search for an item to view item details and history</p>
+  </div>
+</div>
+
+<!-- Search Bar -->
+<div class="orders-search mb-4">
+  <div class="input-group">
+    <span class="input-group-text orders-search__icon">
+      <i class="bi bi-search"></i>
+    </span>
+    <input
+      type="text"
+      class="form-control orders-search__input"
+      placeholder="Search by Item Id"
+      [formControl]="SearchBar"
+    />
+    <button class="btn orders-search__btn" type="button" (click)="SearchBarQuery()">Search</button>
+  </div>
+</div>
+
+@if (searchState().status === 'found') {
+<!-- Detail Card -->
+<div class="ord-card">
+  <!-- Card Header -->
+  <div class="ord-card__header">
+    <div>
+      <div class="ord-card__title">{{ displayName || 'No item selected' }}</div>
+      <div class="ord-card__subtitle">
+        Item ID: <span class="ord-id">{{ itemId }}</span>
+      </div>
+    </div>
+    <div class="d-flex gap-2">
+      <button class="btn btn-inv-ghost" (click)="printItem()">
+        <i class="bi bi-printer me-1"></i>Print
+      </button>
+      <button class="btn btn-inv-ghost" disabled title="Coming soon">
+        <i class="bi bi-download me-1"></i>Save As
+      </button>
+    </div>
+  </div>
+
+  <!-- Tab Nav -->
+  <div class="ord-card__tabs">
+    <ul class="nav nav-tabs ord-tabs" id="orderTab" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button
+          class="nav-link ord-tab-link active"
+          id="overview-tab"
+          data-bs-toggle="tab"
+          data-bs-target="#overview-pane"
+          type="button"
+          role="tab"
+          aria-controls="overview-pane"
+          aria-selected="true"
+        >
+          <i class="bi bi-info-circle me-1"></i>Overview
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button
+          class="nav-link ord-tab-link"
+          id="history-tab"
+          data-bs-toggle="tab"
+          data-bs-target="#history-pane"
+          type="button"
+          role="tab"
+          aria-controls="history-pane"
+          aria-selected="false"
+        >
+          <i class="bi bi-clock-history me-1"></i>History
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button
+          class="nav-link ord-tab-link"
+          id="notifications-tab"
+          data-bs-toggle="tab"
+          data-bs-target="#notifications-pane"
+          type="button"
+          role="tab"
+          aria-controls="notifications-pane"
+          aria-selected="false"
+        >
+          <i class="bi bi-bell me-1"></i>Notifications
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button
+          class="nav-link ord-tab-link"
+          id="adjustments-tab"
+          data-bs-toggle="tab"
+          data-bs-target="#adjustments-pane"
+          type="button"
+          role="tab"
+          aria-controls="adjustments-pane"
+          aria-selected="false"
+          disabled
+        >
+          <i class="bi bi-sliders me-1"></i>Adjustments
+        </button>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Tab Content -->
+  <div class="tab-content ord-card__body" id="orderTabContent">
+    <!-- Overview Tab -->
+    <div class="tab-pane fade show active" id="overview-pane" role="tabpanel" tabindex="0">
+      <div class="row g-4">
+        <!-- Left: Details -->
+        <div class="col-md-8">
+          <div class="ord-section-label">Primary Details</div>
+          <div class="ord-detail-grid mb-4">
+            <div class="ord-detail-row">
+              <span class="ord-detail-key">Product Name</span>
+              <span class="ord-detail-val">{{ displayName }}</span>
+            </div>
+            <div class="ord-detail-row">
+              <span class="ord-detail-key">Item ID</span>
+              <span class="ord-detail-val ord-id">{{ itemId }}</span>
+            </div>
+            <div class="ord-detail-row">
+              <span class="ord-detail-key">Department</span>
+              <span class="ord-detail-val">{{ departmentName }}</span>
+            </div>
+            <div class="ord-detail-row">
+              <span class="ord-detail-key">Expiration Date</span>
+              <span class="ord-detail-val">{{ expiration | date }}</span>
+            </div>
+            <div class="ord-detail-row">
+              <span class="ord-detail-key">Notifications</span>
+              <span class="ord-detail-val" [class.text-muted]="!itemNotificationProjections">{{
+                itemNotificationProjections || '—'
+              }}</span>
+            </div>
+          </div>
+
+          <div class="ord-section-label">Supplier Details</div>
+          <div class="ord-detail-grid mb-4">
+            <div class="ord-detail-row">
+              <span class="ord-detail-key">Supplier Name</span>
+              <span class="ord-detail-val text-muted">—</span>
+            </div>
+            <div class="ord-detail-row">
+              <span class="ord-detail-key">Contact Number</span>
+              <span class="ord-detail-val text-muted">—</span>
+            </div>
+          </div>
+
+          <div class="ord-section-label">Current Quantity</div>
+          @if(itemquant$ | async; as quant) {
+          <table class="table inv-table align-middle">
+            <thead>
+              <tr>
+                <th>Amount Type</th>
+                <th class="text-end">Value</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Current</td>
+                <td class="text-end fw-semibold text-primary">{{ quant.currentQuantity }}</td>
+              </tr>
+              <tr>
+                <td>Warning Threshold</td>
+                <td class="text-end fw-semibold text-warning">{{ quant.warningThreshold }}</td>
+              </tr>
+              <tr>
+                <td>Critical Threshold</td>
+                <td class="text-end fw-semibold text-danger">{{ quant.criticalThreshold }}</td>
+              </tr>
+            </tbody>
+          </table>
+          }
+        </div>
+
+        <!-- Right: QR Code -->
+        @if(imageUrl) {
+        <div class="col-md-4 d-flex flex-column align-items-end pt-2">
+          <div class="ord-section-label w-100 text-end mb-2">Scan QR Code</div>
+          <div class="ord-image-box">
+            <img [src]="imageUrl" alt="Item QR code" />
+          </div>
+        </div>
+        }
+      </div>
+    </div>
+
+    <!-- History Tab -->
+    <div class="tab-pane fade" id="history-pane" role="tabpanel" tabindex="0">
+      <div class="ord-section-label">Event History</div>
+      <div class="table-responsive">
+        <table class="table inv-table align-middle">
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Quantity</th>
+              <th>Time</th>
+              <th>Item ID</th>
+              <th>Reason</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (event of ItemEvents(); track event.type) {
+            <tr class="inv-row">
+              <td>{{ event.type }}</td>
+              <td>{{ event.metadata.quantity }}</td>
+              <td>{{ event.timestamp | date }}</td>
+              <td><app-item-id [value]="event.metadata.itemId" /></td>
+              <td>
+                @if (event.type === EItemEventType.ItemAdjusted) {
+                {{ getAdjustmentReasonLabel($any(event.metadata).reason) }}
+                } @else { — }
+              </td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Notifications Tab -->
+    <div class="tab-pane fade" id="notifications-pane" role="tabpanel" tabindex="0">
+      <div class="ord-section-label">Notifications</div>
+      @if (itemNotificationProjections) {
+      <div class="ord-notification">
+        <i class="bi bi-bell-fill"></i>
+        <span>{{ itemNotificationProjections }}</span>
+      </div>
+      } @else {
+      <p class="text-muted small">No notifications to display.</p>
+      }
+    </div>
+
+    <!-- Adjustments Tab -->
+    <div class="tab-pane fade" id="adjustments-pane" role="tabpanel" tabindex="0">
+      <div class="ord-section-label">Adjustments</div>
+      <p class="text-muted small">Adjustment history coming soon.</p>
+    </div>
+  </div>
+</div>
+} @else {
+<div class="ord-card">
+  <div class="ord-card__empty-state">
+    <i class="bi bi-inbox"></i>
+    @if (searchState().status === 'not-found') {
+    <p>No item found for "{{ searchState().query }}"</p>
+    } @else {
+    <p>Search or scan an item to view its details</p>
+    }
+  </div>
+</div>
+}

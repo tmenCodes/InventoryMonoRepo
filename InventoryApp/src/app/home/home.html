@@ -1,0 +1,164 @@
+<!-- Page Header -->
+<div class="dashboard-header mb-4">
+  <div>
+    <h4 class="dashboard-title">Dashboard</h4>
+    <p class="dashboard-subtitle">Lab inventory at a glance</p>
+  </div>
+  <div class="dashboard-header__meta">
+    <i class="bi bi-calendar3"></i>
+    <span>{{ today | date : 'MMMM d, y' }}</span>
+  </div>
+</div>
+
+<!-- KPI Stat Cards -->
+@if (dashboardStats$ | async; as stats) {
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3">
+    <div class="stat-card stat-card--warning">
+      <div class="stat-card__icon">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+      </div>
+      <div class="stat-card__body">
+        <span class="stat-card__value">{{ stats.warningCount }}</span>
+        <span class="stat-card__label">Warning Items</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-6 col-md-3">
+    <div class="stat-card stat-card--primary">
+      <div class="stat-card__icon">
+        <i class="bi bi-box-seam-fill"></i>
+      </div>
+      <div class="stat-card__body">
+        <span class="stat-card__value">{{ stats.totalCount }}</span>
+        <span class="stat-card__label">Total Items</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-6 col-md-3">
+    <div class="stat-card stat-card--danger">
+      <div class="stat-card__icon">
+        <i class="bi bi-calendar-x-fill"></i>
+      </div>
+      <div class="stat-card__body">
+        <span class="stat-card__value">{{ stats.expiredCount }}</span>
+        <span class="stat-card__label">Expired</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-6 col-md-3">
+    <div class="stat-card stat-card--success">
+      <div class="stat-card__icon">
+        <i class="bi bi-plus-circle-fill"></i>
+      </div>
+      <div class="stat-card__body">
+        <span class="stat-card__value">{{ stats.newCount }}</span>
+        <span class="stat-card__label">New Items</span>
+      </div>
+    </div>
+  </div>
+</div>
+} @else {
+<div class="row g-3 mb-4">
+  @for (placeholder of [1, 2, 3, 4]; track placeholder) {
+  <div class="col-6 col-md-3">
+    <div class="stat-card stat-card--loading"></div>
+  </div>
+  }
+</div>
+}
+
+<!-- Secondary Info Row -->
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="info-card">
+      <div class="info-card__header">
+        <i class="bi bi-building"></i>
+        <span>Departments</span>
+      </div>
+      <div class="info-card__value">{{ (departmentCount$ | async) ?? '—' }}</div>
+      <div class="info-card__footer">Active lab divisions</div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="info-card">
+      <div class="info-card__header">
+        <i class="bi bi-bell-fill text-warning"></i>
+        <span>Notifications</span>
+      </div>
+      <div class="info-card__value">{{ (notificationCount$ | async) ?? '—' }}</div>
+      <div class="info-card__footer">Pending alerts</div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="info-card">
+      <div class="info-card__header">
+        <i class="bi bi-activity text-success"></i>
+        <span>Status</span>
+      </div>
+      <div class="info-card__value status-ok">
+        <i class="bi bi-check-circle-fill"></i> Operational
+      </div>
+      <div class="info-card__footer">All systems normal</div>
+    </div>
+  </div>
+</div>
+
+<!-- Chemistry Department Chart -->
+<div class="chart-card mb-4">
+  <div class="chart-card__header">
+    <div class="chart-card__title">
+      <i class="bi bi-eyedropper"></i>
+      Chemistry Department
+    </div>
+    <span class="chart-card__badge">Quantity Overview</span>
+  </div>
+  <div class="chart-card__body">
+    @if(ItemQuantity$ | async; as data) { @if (data.length) {
+    <app-homegraph [Departmento]="data"></app-homegraph>
+    } @else {
+    <div class="chart-card__empty-state">
+      <i class="bi bi-inbox"></i>
+      <p>No inventory data available for this department.</p>
+    </div>
+    } } @else {
+    <div class="chart-card__loading-state">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading…</span>
+      </div>
+    </div>
+    }
+  </div>
+</div>
+
+<!-- Hematology Department Chart -->
+<div class="chart-card mb-4">
+  <div class="chart-card__header">
+    <div class="chart-card__title">
+      <i class="bi bi-droplet-fill"></i>
+      Hematology Department
+    </div>
+    <span class="chart-card__badge">Quantity Overview</span>
+  </div>
+  <div class="chart-card__body">
+    @if(DepartmentInformation$ | async; as datas) { @if (datas.length) {
+    <app-heme-graph [Departmento]="datas"></app-heme-graph>
+    } @else {
+    <div class="chart-card__empty-state">
+      <i class="bi bi-inbox"></i>
+      <p>No inventory data available for this department.</p>
+    </div>
+    } } @else {
+    <div class="chart-card__loading-state">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading…</span>
+      </div>
+    </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,368 @@
+<!-- Page Header -->
+<div class="dashboard-header mb-4">
+  <div>
+    <h4 class="dashboard-title">Create Item</h4>
+    <p class="dashboard-subtitle">Add a new lab item</p>
+  </div>
+</div>
+
+<!-- Form Card -->
+<div class="create-card">
+  <div class="create-card__header">
+    <div class="create-card__header-icon">
+      <i class="bi bi-plus-circle-fill"></i>
+    </div>
+    <div class="create-card__header-text">
+      <span class="create-card__title">New Item Details</span>
+      <span class="create-card__subtitle">Complete the fields below to register a new item</span>
+    </div>
+    <span class="create-card__legend d-none d-sm-flex">
+      <span class="create-card__legend-mark">*</span>Required field
+    </span>
+  </div>
+
+  <div class="create-card__body">
+    <form [formGroup]="ItemForm" (ngSubmit)="onSubmit(content)">
+      <!-- Section: Item Info -->
+      <div class="create-section-label">
+        <span class="create-section-label__icon"><i class="bi bi-info-circle-fill"></i></span>
+        <span class="create-section-label__text">Item Information</span>
+        <span class="create-section-label__line"></span>
+      </div>
+      <div class="row g-3 mb-4">
+        <div class="col-md-6">
+          <label class="create-label create-label--required" for="technicalName"
+            >Technical Name</label
+          >
+          <select
+            id="technicalName"
+            class="form-select create-input"
+            formControlName="technicalName"
+          >
+            <option value="" disabled selected>Choose a Technical Name</option>
+            <option>Vitamin D</option>
+            <option>Calcium</option>
+            <option>Progesterone</option>
+            <option>Glucose</option>
+            <option>TSH</option>
+            <option>DSL</option>
+            <option>Flurolyzer</option>
+            <option>CoverSlips</option>
+            <option>Methanol</option>
+          </select>
+          @if (ItemForm.get('technicalName')?.hasError('required') &&
+          ItemForm.get('technicalName')?.touched) {
+          <div class="create-error">Technical Name is Required</div>
+          }
+        </div>
+
+        <div class="col-md-6">
+          <label class="create-label create-label--required" for="displayName">Display Name</label>
+          <select id="displayName" class="form-select create-input" formControlName="displayName">
+            <option value="" disabled selected>Choose a Display Name</option>
+            <option>Vitamin D</option>
+            <option>Calcium</option>
+            <option>Progesterone</option>
+            <option>Glucose</option>
+            <option>TSH</option>
+            <option>DSL</option>
+            <option>Flurolyzer</option>
+            <option>CoverSlips</option>
+            <option>Methanol</option>
+          </select>
+          @if (ItemForm.get('displayName')?.hasError('required') &&
+          ItemForm.get('displayName')?.touched) {
+          <div class="create-error">Display Name is Required</div>
+          }
+        </div>
+
+        <div class="col-md-6">
+          <label class="create-label create-label--required" for="departmentId">Department</label>
+          <select id="departmentId" class="form-select create-input" formControlName="departmentId">
+            <option value="" disabled selected>Select a Department</option>
+            @for (dept of departments(); track dept.id) {
+            <option [value]="dept.id">{{ dept.displayName }}</option>
+            }
+          </select>
+          @if (ItemForm.get('departmentId')?.hasError('required') &&
+          ItemForm.get('departmentId')?.touched) {
+          <div class="create-error">Department is Required</div>
+          }
+        </div>
+
+        <div class="col-md-6">
+          <label class="create-label create-label--required" for="lotNumber">Lot Number</label>
+          <input
+            type="text"
+            id="lotNumber"
+            class="form-control create-input"
+            placeholder="e.g. LOT-20240112"
+            formControlName="lotNumber"
+          />
+          @if (ItemForm.get('lotNumber')?.hasError('required') &&
+          ItemForm.get('lotNumber')?.touched) {
+          <div class="create-error">Lot Number is Required</div>
+          }
+        </div>
+
+        <div class="col-md-6">
+          <label class="create-label create-label--required" for="expirationDate"
+            >Expiration Date</label
+          >
+          <input
+            type="date"
+            id="expirationDate"
+            class="form-control create-input"
+            placeholder="MM/DD/YYYY"
+            formControlName="expirationDate"
+            [min]="minDate"
+          />
+          @if (ItemForm.get('expirationDate')?.hasError('required') &&
+          ItemForm.get('expirationDate')?.touched) {
+          <div class="create-error">Date is Required</div>
+          } @if (ItemForm.get('expirationDate')?.hasError('pastDate') &&
+          (ItemForm.get('expirationDate')?.touched || ItemForm.get('expirationDate')?.dirty)) {
+          <div class="create-error">Date cannot be in the past</div>
+          }
+        </div>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-12">
+          <label class="create-label" for="itemDescription">Description</label>
+          <textarea
+            id="itemDescription"
+            class="form-control create-input"
+            rows="3"
+            placeholder="Enter a short item description"
+            formControlName="itemDescription"
+          ></textarea>
+          @if (ItemForm.get('itemDescription')?.hasError('required') &&
+          ItemForm.get('itemDescription')?.touched) {
+          <div class="create-error">Description is required</div>
+          }
+        </div>
+      </div>
+
+      <!-- Section: Quantity Thresholds -->
+      <div class="create-section-label">
+        <span class="create-section-label__icon"><i class="bi bi-boxes"></i></span>
+        <span class="create-section-label__text">Quantity &amp; Thresholds</span>
+        <span class="create-section-label__line"></span>
+      </div>
+      <div class="row g-3 mb-4">
+        <div class="col-md-3 col-sm-6">
+          <label class="create-label create-label--required" for="countPerShippingBox"
+            >Count Per Box</label
+          >
+          <div class="input-group">
+            <input
+              type="number"
+              id="countPerShippingBox"
+              class="form-control create-input"
+              placeholder="0"
+              formControlName="countPerShippingBox"
+            />
+            <span class="input-group-text create-input-unit">units</span>
+          </div>
+          @if (ItemForm.get('countPerShippingBox')?.hasError('required') &&
+          ItemForm.get('countPerShippingBox')?.touched) {
+          <div class="create-error">Required</div>
+          } @if (ItemForm.get('countPerShippingBox')?.hasError('min') &&
+          (ItemForm.get('countPerShippingBox')?.touched ||
+          ItemForm.get('countPerShippingBox')?.dirty)) {
+          <div class="create-error">Must be greater than zero</div>
+          }
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+          <label class="create-label create-label--required" for="currentAmount"
+            >Current Amount</label
+          >
+          <div class="input-group">
+            <input
+              type="number"
+              id="currentAmount"
+              class="form-control create-input"
+              placeholder="0"
+              formControlName="currentAmount"
+            />
+            <span class="input-group-text create-input-unit">units</span>
+          </div>
+          @if (ItemForm.get('currentAmount')?.hasError('required') &&
+          ItemForm.get('currentAmount')?.touched) {
+          <div class="create-error">Required</div>
+          } @if (ItemForm.get('currentAmount')?.hasError('min') &&
+          (ItemForm.get('currentAmount')?.touched || ItemForm.get('currentAmount')?.dirty)) {
+          <div class="create-error">Must be greater than zero</div>
+          }
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+          <label class="create-label create-label--required" for="warningThreshold">
+            <i
+              class="bi bi-exclamation-triangle-fill create-label-icon create-label-icon--warning"
+            ></i
+            >Warning Threshold
+          </label>
+          <div class="input-group">
+            <input
+              type="number"
+              id="warningThreshold"
+              class="form-control create-input create-input--warning"
+              placeholder="0"
+              formControlName="warning"
+            />
+            <span class="input-group-text create-input-unit create-input-unit--warning">units</span>
+          </div>
+          <p class="create-threshold-hint create-threshold-hint--warning">
+            Flags low stock on the dashboard
+          </p>
+          @if (ItemForm.get('warning')?.hasError('required') && ItemForm.get('warning')?.touched) {
+          <div class="create-error">Required</div>
+          } @if (ItemForm.get('warning')?.hasError('min') && (ItemForm.get('warning')?.touched ||
+          ItemForm.get('warning')?.dirty)) {
+          <div class="create-error">Must be greater than zero</div>
+          }
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+          <label class="create-label create-label--required" for="criticalThreshold">
+            <i
+              class="bi bi-exclamation-octagon-fill create-label-icon create-label-icon--danger"
+            ></i
+            >Critical Threshold
+          </label>
+          <div class="input-group">
+            <input
+              type="number"
+              id="criticalThreshold"
+              class="form-control create-input create-input--danger"
+              placeholder="0"
+              formControlName="critical"
+            />
+            <span class="input-group-text create-input-unit create-input-unit--danger">units</span>
+          </div>
+          <p class="create-threshold-hint create-threshold-hint--danger">
+            Marks item critical when reached
+          </p>
+          @if (ItemForm.get('critical')?.hasError('required') && ItemForm.get('warning')?.touched) {
+          <div class="create-error">Required</div>
+          } @if (ItemForm.get('critical')?.hasError('min') && (ItemForm.get('critical')?.touched ||
+          ItemForm.get('critical')?.dirty)) {
+          <div class="create-error">Must be greater than zero</div>
+          } @if (ItemForm.hasError('thresholdOrder') && (ItemForm.get('critical')?.touched ||
+          ItemForm.get('warning')?.touched)) {
+          <div class="create-error">Can't be higher than the warning threshold</div>
+          }
+        </div>
+      </div>
+
+      <!-- Section: Flags -->
+      <div class="create-section-label">
+        <span class="create-section-label__icon"><i class="bi bi-toggle2-on"></i></span>
+        <span class="create-section-label__text">Item Status</span>
+        <span class="create-section-label__line"></span>
+      </div>
+      <div class="create-status-grid mb-4">
+        <label class="create-status-card" for="isNew">
+          <div class="create-status-card__info">
+            <div class="create-status-card__icon">
+              <i class="bi bi-stars"></i>
+            </div>
+            <div class="create-status-card__text">
+              <span class="create-status-card__title">New Item</span>
+              <span class="create-status-card__desc"
+                >Counts toward the "New Items" stat on the dashboard</span
+              >
+            </div>
+          </div>
+          <div class="create-toggle form-check form-switch">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              role="switch"
+              id="isNew"
+              formControlName="isNew"
+            />
+          </div>
+        </label>
+        <label class="create-status-card" for="isCurrent">
+          <div class="create-status-card__info">
+            <div class="create-status-card__icon">
+              <i class="bi bi-check-circle"></i>
+            </div>
+            <div class="create-status-card__text">
+              <span class="create-status-card__title">Current Item</span>
+              <span class="create-status-card__desc"
+                >Shows as Active in the inventory list when enabled</span
+              >
+            </div>
+          </div>
+          <div class="create-toggle form-check form-switch">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              role="switch"
+              id="isCurrent"
+              formControlName="isCurrent"
+            />
+          </div>
+        </label>
+      </div>
+
+      <!-- Actions -->
+      <div class="create-card__footer">
+        @if (submitError()) {
+        <div class="create-error create-error--banner">
+          <i class="bi bi-exclamation-triangle-fill"></i>
+          <span>{{ submitError() }}</span>
+        </div>
+        }
+        <button
+          type="submit"
+          class="btn create-submit-btn"
+          [disabled]="!ItemForm.valid || isSubmitting()"
+        >
+          @if (isSubmitting()) {
+          <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Creating… }
+          @else { <i class="bi bi-plus-lg me-2"></i>Create Item }
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Success Modal -->
+<ng-template #content let-modal>
+  <div class="modal-header create-modal-header">
+    <div>
+      <h5 class="modal-title fw-bold mb-0">Item Created</h5>
+      <p class="text-muted small mb-0">The new item has been added to inventory</p>
+    </div>
+    <button
+      type="button"
+      class="btn-close"
+      aria-label="Close"
+      (click)="modal.dismiss('Cross click')"
+    ></button>
+  </div>
+  <div class="modal-body create-modal-body text-center">
+    <div class="create-modal-icon">
+      <i class="bi bi-check-circle-fill"></i>
+    </div>
+    @if (lastCreatedItemName()) {
+    <p class="mt-3 mb-0 fw-semibold">"{{ lastCreatedItemName() }}" has been added to inventory.</p>
+    } @else {
+    <p class="mt-3 mb-0 fw-semibold">New item successfully created.</p>
+    }
+  </div>
+  <div class="modal-footer create-modal-footer">
+    <button type="button" class="btn btn-inv-ghost" (click)="viewInventory()">
+      <i class="bi bi-box-seam me-1"></i>View Inventory
+    </button>
+    <button type="button" class="btn create-submit-btn" (click)="modal.close('Save click')">
+      <i class="bi bi-plus-lg me-1"></i>Add Another Item
+    </button>
+  </div>
+</ng-template>

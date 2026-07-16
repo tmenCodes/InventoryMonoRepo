@@ -1,0 +1,139 @@
+.card {
+  background: #fafbfc;
+  border: none;
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.card h5 {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #1a202c;
+  text-transform: none;
+  letter-spacing: normal;
+  margin-bottom: 0;
+}
+
+.card h5 i {
+  color: #3b82f6;
+  font-size: 0.85rem;
+}
+
+.low-item {
+  padding: 0.5rem 0.25rem;
+  border-bottom: 1px solid #f0f4f8;
+  font-size: 0.85rem;
+  color: #4a5568;
+}
+
+.low-item:last-child {
+  border-bottom: none;
+}
+
+.low-item p {
+  font-weight: 600;
+  color: #2d3748;
+}
+
+.low-item small {
+  color: #a0aec0;
+  font-weight: 500;
+}
+
+.low-item__badge {
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #d97706;
+  background: #fef3c7;
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.low-item__badge--critical {
+  color: #dc2626;
+  background: #fee2e2;
+}
+
+.low-item__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.5rem 0;
+  color: #a0aec0;
+  text-align: center;
+}
+
+.low-item__empty i {
+  font-size: 1.5rem;
+  color: #10b981;
+}
+
+.low-item__empty p {
+  font-size: 0.85rem;
+}
+
+.card-link {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #3b82f6;
+  text-decoration: none;
+}
+
+.card-link:hover {
+  text-decoration: underline;
+}
+
+.chart-canvas-wrapper {
+  position: relative;
+  min-height: 260px;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.75rem;
+  font-size: 0.78rem;
+  color: #718096;
+}
+
+.chart-legend__item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.chart-legend__swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.chart-legend__swatch--safe {
+  background: #059669;
+}
+
+.chart-legend__swatch--warning {
+  background: #d97706;
+}
+
+.chart-legend__swatch--critical {
+  background: #dc2626;
+}
+
+.chart-legend__marker {
+  width: 3px;
+  height: 12px;
+  background: #1a202c;
+  display: inline-block;
+}

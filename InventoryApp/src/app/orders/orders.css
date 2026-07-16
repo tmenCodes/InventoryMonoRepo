@@ -1,0 +1,298 @@
+/* ── Page Header ─────────────────────────────────────────────── */
+.dashboard-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  border-bottom: 1px solid #e5e9f0;
+  padding-bottom: 0.75rem;
+}
+
+.dashboard-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1a202c;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.dashboard-subtitle {
+  font-size: 0.85rem;
+  color: #718096;
+  margin: 0;
+}
+
+/* ── Search bar ──────────────────────────────────────────────── */
+.orders-search {
+  max-width: 560px;
+}
+
+.orders-search__icon {
+  background: #fff;
+  border-right: none;
+  color: #a0aec0;
+  padding-right: 0.4rem;
+}
+
+.orders-search__input {
+  border-left: none;
+  padding-left: 0.1rem;
+  font-size: 0.9rem;
+}
+
+.orders-search__input:focus {
+  box-shadow: none;
+  border-color: #cbd5e0;
+}
+
+.orders-search__btn {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #3b82f6;
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+  border-radius: 0 8px 8px 0;
+  padding: 0.45rem 1rem;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.orders-search__btn:hover {
+  background: #dbeafe;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+
+/* ── Detail card ─────────────────────────────────────────────── */
+.ord-card {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #edf2f7;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
+  overflow: hidden;
+}
+
+.ord-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 1.5rem;
+  border-bottom: 1px solid #edf2f7;
+  background: #fafbfc;
+}
+
+.ord-card__title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1a202c;
+}
+
+.ord-card__subtitle {
+  font-size: 0.82rem;
+  color: #718096;
+  margin-top: 0.1rem;
+}
+
+.ord-card__tabs {
+  background: #fafbfc;
+  border-bottom: 1px solid #edf2f7;
+  padding: 0 1.5rem;
+}
+
+.ord-card__body {
+  padding: 1.5rem;
+}
+
+/* ── Tabs ────────────────────────────────────────────────────── */
+.ord-tabs {
+  border-bottom: none;
+}
+
+.ord-tab-link {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #718096;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  border-radius: 0;
+  padding: 0.65rem 0.9rem;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.ord-tab-link:hover {
+  color: #3b82f6;
+  border-bottom-color: #bfdbfe;
+}
+
+.ord-tab-link.active {
+  color: #2563eb;
+  border-bottom-color: #3b82f6;
+  background: transparent;
+}
+
+/* ── Section labels ──────────────────────────────────────────── */
+.ord-section-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #718096;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid #edf2f7;
+}
+
+/* ── Detail key/value rows ───────────────────────────────────── */
+.ord-detail-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ord-detail-row {
+  display: flex;
+  gap: 0.75rem;
+  font-size: 0.88rem;
+}
+
+.ord-detail-key {
+  width: 160px;
+  flex-shrink: 0;
+  color: #718096;
+  font-weight: 500;
+}
+
+.ord-detail-val {
+  color: #1a202c;
+  font-weight: 600;
+}
+
+/* ── Notification banner ─────────────────────────────────────── */
+.ord-notification {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: rgba(245, 158, 11, 0.1);
+  border-left: 3px solid #f59e0b;
+  color: #92400e;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.ord-notification i {
+  color: #d97706;
+  flex-shrink: 0;
+}
+
+/* ── Monospace ID ────────────────────────────────────────────── */
+.ord-id {
+  font-size: 0.82rem;
+  color: #718096;
+  font-weight: 400;
+}
+
+/* ── Image box ───────────────────────────────────────────────── */
+.ord-image-box {
+  border: 2px dashed #e2e8f0;
+  border-radius: 10px;
+  width: 175px;
+  height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.ord-image-box img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* ── Table (shared style with inventory) ─────────────────────── */
+.inv-table thead th {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #718096;
+  border-bottom: 2px solid #edf2f7;
+  padding: 0.6rem 0.75rem;
+}
+
+.inv-table tbody td {
+  padding: 0.75rem;
+  font-size: 0.88rem;
+  color: #2d3748;
+  border-bottom: 1px solid #f7fafc;
+}
+
+.inv-row {
+  transition: background 0.12s;
+}
+
+.inv-row:hover {
+  background: #f8faff;
+}
+
+/* ── Ghost button (shared with inventory) ────────────────────── */
+.btn-inv-ghost {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #64748b;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  border-radius: 8px;
+  padding: 0.45rem 0.9rem;
+  transition: background 0.15s;
+}
+
+.btn-inv-ghost:hover {
+  background: #f8fafc;
+  color: #1a202c;
+}
+
+/* ── Disabled / "coming soon" controls ───────────────────────── */
+.btn-inv-ghost:disabled,
+.ord-tab-link:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ── Empty state ──────────────────────────────────────────────── */
+.ord-card__empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 260px;
+  color: #a0aec0;
+  text-align: center;
+}
+
+.ord-card__empty-state i {
+  font-size: 1.75rem;
+}
+
+.ord-card__empty-state p {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+/* ── Print ────────────────────────────────────────────────────── */
+@media print {
+  .orders-search,
+  .dashboard-header,
+  .ord-card__header .d-flex.gap-2,
+  .ord-card__tabs {
+    display: none;
+  }
+
+  .ord-card {
+    box-shadow: none;
+    border: none;
+  }
+}

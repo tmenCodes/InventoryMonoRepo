@@ -1,0 +1,238 @@
+/* ── Dashboard Header ───────────────────────────────────────── */
+.dashboard-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  border-bottom: 1px solid #e5e9f0;
+  padding-bottom: 0.75rem;
+}
+
+.dashboard-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1a202c;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.dashboard-subtitle {
+  font-size: 0.85rem;
+  color: #718096;
+  margin: 0;
+}
+
+/* ── KPI Stat Cards ─────────────────────────────────────────── */
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-radius: 12px;
+  padding: 1.1rem 1.25rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  color: #fff;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.stat-card--primary  { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+.stat-card--warning  { background: linear-gradient(135deg, #f59e0b, #d97706); }
+.stat-card--danger   { background: linear-gradient(135deg, #ef4444, #dc2626); }
+.stat-card--success  { background: linear-gradient(135deg, #10b981, #059669); }
+
+.stat-card--loading {
+  min-height: 72px;
+  background: linear-gradient(90deg, #edf2f7 25%, #e2e8f0 37%, #edf2f7 63%);
+  background-size: 400% 100%;
+  animation: stat-card-pulse 1.4s ease infinite;
+}
+
+@keyframes stat-card-pulse {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+.stat-card__icon {
+  font-size: 1.75rem;
+  opacity: 0.9;
+  flex-shrink: 0;
+}
+
+.stat-card__body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.stat-card__value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.stat-card__label {
+  font-size: 0.78rem;
+  opacity: 0.88;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Info Cards ─────────────────────────────────────────────── */
+.info-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.1rem 1.25rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
+  border: 1px solid #edf2f7;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.info-card__header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #718096;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.4rem;
+}
+
+.info-card__value {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #1a202c;
+  line-height: 1.2;
+  min-height: 1.98rem;
+  display: flex;
+  align-items: center;
+}
+
+.info-card__value.status-ok {
+  font-size: 1rem;
+  color: #059669;
+}
+
+.info-card__footer {
+  font-size: 0.78rem;
+  color: #a0aec0;
+  margin-top: auto;
+  padding-top: 0.25rem;
+}
+
+/* ── Section Labels ─────────────────────────────────────────── */
+.section-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #718096;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* ── Dashboard Header Meta ──────────────────────────────────── */
+.dashboard-header__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: #718096;
+}
+
+/* ── Info Card Hover ────────────────────────────────────────── */
+.info-card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.info-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.09);
+}
+
+/* ── Chart Card ─────────────────────────────────────────────── */
+.chart-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
+  border: 1px solid #edf2f7;
+  overflow: hidden;
+}
+
+.chart-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid #edf2f7;
+  background: #fafbfc;
+}
+
+.chart-card__title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #1a202c;
+}
+
+.chart-card__title i {
+  font-size: 1rem;
+  color: #3b82f6;
+}
+
+.chart-card__badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #718096;
+  background: #edf2f7;
+  padding: 0.2rem 0.65rem;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.chart-card__body {
+  padding: 1.25rem;
+}
+
+/* ── Chart Loading / Empty States ───────────────────────────── */
+.chart-card__loading-state,
+.chart-card__empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 260px;
+  color: #a0aec0;
+  text-align: center;
+}
+
+.chart-card__empty-state i {
+  font-size: 1.75rem;
+}
+
+.chart-card__empty-state p {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+/* ── Chart Wrapper (legacy) ─────────────────────────────────── */
+.chart-wrapper {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
+  border: 1px solid #edf2f7;
+}

@@ -1,0 +1,124 @@
+<!-- Desktop Navbar -->
+<div class="desktop d-none d-md-block">
+  <nav class="navbar navbar-expand-sm site-navbar fixed-top shadow-sm" data-bs-theme="dark">
+    <div class="container-fluid">
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarDesktop"
+        aria-controls="navbarDesktop"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div
+        class="collapse navbar-collapse"
+        [class.justify-content-end]="!isSearchActive"
+        [class.justify-content-center]="isSearchActive"
+        id="navbarDesktop"
+      >
+        <form class="d-flex" role="search" (ngSubmit)="onSearch()">
+          <div class="input-group search-group" [class.search-active]="isSearchActive">
+            <select
+              class="form-select search-type-select"
+              [(ngModel)]="searchType"
+              name="searchType"
+              aria-label="Search type"
+            >
+              <option value="all">All</option>
+              <option value="name">Name</option>
+              <option value="lot">Lot #</option>
+              <option value="id">ID</option>
+            </select>
+            <input
+              class="form-control search-input"
+              type="text"
+              [placeholder]="searchPlaceholder"
+              aria-label="Search"
+              [ngModel]="searchQuery"
+              (ngModelChange)="onSearchQueryChange($event)"
+              name="searchQuery"
+              (focus)="onSearchFocus()"
+              (blur)="onSearchBlur()"
+            />
+            <button class="btn search-btn" type="submit" aria-label="Submit search">
+              <i class="bi bi-search"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<!-- Mobile Navbar -->
+<nav class="navbar navbar-expand-lg site-navbar fixed-top shadow-sm d-md-none" data-bs-theme="dark">
+  <div class="container-fluid">
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarMobile"
+      aria-controls="navbarMobile"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <a class="navbar-brand fw-semibold" href="#">Lab Inventory</a>
+
+    <div class="collapse navbar-collapse" id="navbarMobile">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0" (click)="closeMobileMenu()">
+        @for (item of navItems; track item.path) {
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            [routerLink]="item.path"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: !!item.exact }"
+          >
+            <i class="bi {{ item.icon }} me-1"></i>{{ item.label }}
+          </a>
+        </li>
+        }
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="loginItem.path" routerLinkActive="active">
+            <i class="bi {{ loginItem.icon }} me-1"></i>{{ loginItem.label }}
+          </a>
+        </li>
+      </ul>
+
+      <form class="d-flex mt-2 mt-lg-0" role="search" (ngSubmit)="onSearch()">
+        <div class="input-group search-group" [class.search-active]="isSearchActive">
+          <select
+            class="form-select search-type-select"
+            [(ngModel)]="searchType"
+            name="searchTypeMobile"
+            aria-label="Search type"
+          >
+            <option value="all">All</option>
+            <option value="name">Name</option>
+            <option value="lot">Lot #</option>
+            <option value="id">ID</option>
+          </select>
+          <input
+            class="form-control search-input"
+            type="text"
+            [placeholder]="searchPlaceholder"
+            aria-label="Search"
+            [ngModel]="searchQuery"
+            (ngModelChange)="onSearchQueryChange($event)"
+            name="searchQueryMobile"
+            (focus)="onSearchFocus()"
+            (blur)="onSearchBlur()"
+          />
+          <button class="btn search-btn" type="submit" aria-label="Submit search">
+            <i class="bi bi-search"></i>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</nav>

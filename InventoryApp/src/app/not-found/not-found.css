@@ -1,0 +1,51 @@
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5rem 1rem;
+  text-align: center;
+  color: #a0aec0;
+}
+
+.not-found i {
+  font-size: 2.5rem;
+  color: #3b82f6;
+}
+
+.not-found__code {
+  margin: 0.75rem 0 0;
+  font-size: 3rem;
+  font-weight: 800;
+  color: #1a202c;
+  letter-spacing: -0.02em;
+}
+
+.not-found__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #4a5568;
+}
+
+.not-found__path {
+  margin: 0 0 1.5rem;
+  max-width: 32rem;
+  word-break: break-all;
+}
+
+.not-found__cta {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.55rem 1.25rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.35);
+  text-decoration: none;
+}
+
+.not-found__cta:hover {
+  color: #fff;
+  filter: brightness(1.05);
+}
