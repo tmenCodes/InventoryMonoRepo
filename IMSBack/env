@@ -1,8 +1,8 @@
 # This environment file is only used for setting sensitive data inside the docker-compose.yml file.
 # Don't check this file in to source control.
-IMSDB_CONNECTION_STRING='Server=imsdb;Port=5432;Database=IMSDb;Username=postgres;Password=postgres;'
-IMSPROJECTIONSDB_CONNECTION_STRING='Server=imsdbprojections;Port=5432;Database=IMSDbProjections;Username=postgres;Password=postgres;'
+IMSDB_CONNECTION_STRING='Host=database-1.cyybybhev14y.us-east-1.rds.amazonaws.com;Port=5432;Database=IMSDb;Username=postgres;Password=Mniscool1!'
+IMSPROJECTIONSDB_CONNECTION_STRING='Host=database-1.cyybybhev14y.us-east-1.rds.amazonaws.com;Port=5432;Database=IMSDbProjections;Username=postgres;Password=Mniscool1!'
 POSTGRES_USER=postgres
-POSTGRES_PASSWORD=postgres
+POSTGRES_PASSWORD=Mniscool1!
 POSTGRES_MAIN_DB=IMSDb
 POSTGRES_SECONDARY_DB=IMSDbProjections
