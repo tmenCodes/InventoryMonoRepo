@@ -16,8 +16,32 @@ services:
       - "8080"
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
-      - ConnectionStrings__IMSConnectionString=Host=database-1.cyybybhev14y.us-east-1.rds.amazonaws.com;Port=5432;Database=IMSDb;Username=postgres;Password=Mniscool1!;
-      - ConnectionStrings__IMSProjectionsConnectionString=Host=database-1.cyybybhev14y.us-east-1.rds.amazonaws.com;Port=5432;Database=IMSDbProjections;Username=postgres;Password=Mniscool1!;
+      - ConnectionStrings__IMSConnectionString=Host=postgres_server;Port=${DB_PORT};Database=${DB_NAME_1};Username=${DB_USER};Password=${DB_PASSWORD}
+      - ConnectionStrings__IMSProjectionsConnectionString=Host=postgres_server;Port=${DB_PORT};Database=${DB_NAME_2};Username=${DB_USER};Password=${DB_PASSWORD}
+    depends_on:
+      postgres_server:
+        condition: service_healthy
+
+  postgres_server:
+    image: postgres:16-alpine
+    container_name: postgres_server
+    restart: always
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME_1}
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    # Automatically creates the second databaase 
+    command: >
+      sh -c "echo 'CREATE DATABASE ${DB_NAME_2};' > /docker-entrypoint-initdb.d/init.sql && exec docker-entrypoint.sh postgres"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME_1}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
 
   nginx:
     image: nginx:alpine
@@ -45,5 +69,6 @@ services:
 volumes:
   certbot_www:
   letsencrypt:
+  postgres_data:
 
   
