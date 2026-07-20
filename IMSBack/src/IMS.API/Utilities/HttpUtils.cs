@@ -20,8 +20,8 @@ namespace IMS.API.Utilities
             string uri;
    
             //needed to add /backend for the reverse proxy server to serve these routes- these routes will disable locally
-         //   uri = REQUEST_SCHEME + SCHEME_SEPARATOR + httpRequest.Host + "/backend" +  httpRequest.Path;
-            uri = REQUEST_SCHEME + SCHEME_SEPARATOR + httpRequest.Host  +  httpRequest.Path;
+           uri = REQUEST_SCHEME + SCHEME_SEPARATOR + httpRequest.Host + "/backend" +  httpRequest.Path;
+        //    uri = REQUEST_SCHEME + SCHEME_SEPARATOR + httpRequest.Host  +  httpRequest.Path;
             uriBuilder = new UriBuilder(uri);
 
             return uriBuilder.Uri;
