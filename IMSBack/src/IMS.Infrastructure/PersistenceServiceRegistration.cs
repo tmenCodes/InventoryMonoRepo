@@ -91,8 +91,8 @@ namespace IMS.Infrastructure
                    throw new Exception("IMS_CONNECTION_STRING configuration Error");
                }
                 databaseUrl = Environment.GetEnvironmentVariable(IMS_DATABASE_URL);
-                if (databaseUrl != null) throw new Exception("IMS_DATABASE_URL configuration Erroradjflskadfj");   
-  
+                // if (databaseUrl != null) throw new Exception("IMS_DATABASE_URL configuration Erroradjflskadfj");
+
             }
             else if (databaseName == IMS_PROJECTIONS_CONNECTION_STRING)
             {
