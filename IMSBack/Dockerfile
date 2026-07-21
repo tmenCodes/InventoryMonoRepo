@@ -15,24 +15,7 @@ COPY src ./src
 
 RUN dotnet publish ./src/IMS.API/IMS.API.csproj -c Release -o /app/out
 
-#COPY src/IMS.API/SeedData /app/out/SeedData
-
-#RUN dotnet tool install --global dotnet-ef --version 7.0.5
-#ENV PATH="$PATH:/root/.dotnet/tools"
-#
-#RUN dotnet ef migrations bundle \
-#    --project ./src/IMS.Infrastructure/IMS.Infrastructure.csproj \
-#    --startup-project ./src/IMS.API/IMS.API.csproj \
-#    --context IMSDbContext \
-#    --configuration Release \
-#    --output /app/out/efbundle-ims
-#
-#RUN dotnet ef migrations bundle \
-#    --project ./src/IMS.Infrastructure/IMS.Infrastructure.csproj \
-#    --startup-project ./src/IMS.API/IMS.API.csproj \
-#    --context IMSDbProjectionsContext \
-#    --configuration Release \
-#    --output /app/out/efbundle-projections
+COPY src/IMS.API/SeedData /app/out/SeedData
 
 # Runtime image
 FROM mcr.microsoft.com/dotnet/aspnet:9.0
@@ -45,8 +28,6 @@ ENV ASPNETCORE_URLS=http://+:8080
 
 EXPOSE 8080
 
-#COPY --from=build-env /app/out .
-#COPY docker-entrypoint.sh .
-#RUN chmod +x docker-entrypoint.sh efbundle-ims efbundle-projections
+COPY --from=build-env /app/out .
 
-#ENTRYPOINT ["./docker-entrypoint.sh"]
+ENTRYPOINT ["dotnet", "IMS.API.dll"]
