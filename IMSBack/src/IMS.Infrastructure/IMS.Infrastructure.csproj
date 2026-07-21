@@ -28,7 +28,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Migrations\IMSDbProjections\" />
+    <Folder Include="Migrations\" />
   </ItemGroup>
 
 </Project>

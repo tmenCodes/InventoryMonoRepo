@@ -66,6 +66,7 @@ public class Program
  
         
 
+        
         // TODO - BS - replace with db upgrade scripts as we move away from Entity Framework
         using (var scope = app.Services.CreateScope())
         {
@@ -78,7 +79,13 @@ public class Program
             string seedDataPath = Path.Combine(rootPath, "SeedData");
             string imsDbSeedDataPath = Path.Combine(seedDataPath, "IMSDb");
             string imsDbProjectionsSeedDataPath = Path.Combine(seedDataPath, "IMSDbProjections");
-        
+            
+            //insure creation in develeopment 
+        imsDbContext.Database.EnsureCreated();
+        imsDbProjectionsContext.Database.EnsureCreated();
+
+            
+            
             if (imsDbContext.Database.GetPendingMigrations().Any())
             {
                 imsDbContext.Database.EnsureCreated();
@@ -107,6 +114,8 @@ public class Program
                     eventsModifiedSql.Replace("{", "{{");  // NOTE - BS - required due to the way EF Core
                     eventsModifiedSql.Replace("}", "}}");  //             handles inserting JSON.
                     imsDbContext.Database.ExecuteSqlRaw(eventsModifiedSql.ToString());
+                    imsDbContext.Database.EnsureCreated();
+                    imsDbProjectionsContext.Database.EnsureCreated();
                 }
             }
             if (imsDbProjectionsContext.Database.GetPendingMigrations().Any())
@@ -118,6 +127,8 @@ public class Program
                     string itemQuantityProjectionsPath = Path.Combine(imsDbProjectionsSeedDataPath, "ItemQuantityProjectionsData.sql");
                     string itemQuantityProjectionsSql = File.ReadAllText(itemQuantityProjectionsPath);
                     imsDbProjectionsContext.Database.ExecuteSqlRaw(itemQuantityProjectionsSql);
+                    imsDbContext.Database.EnsureCreated();
+                    imsDbProjectionsContext.Database.EnsureCreated();
                 }
             }
         }
