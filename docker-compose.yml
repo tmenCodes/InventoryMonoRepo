@@ -53,22 +53,22 @@ services:
 
     volumes:
       - ./nginx.conf:/etc/nginx/conf.d/default.conf
-      - certbot_www:/var/www/certbot
-      - letsencrypt:/etc/letsencrypt
+      # - certbot_www:/var/www/certbot
+      # - letsencrypt:/etc/letsencrypt
 
     depends_on:
       - frontend
       - backend
 
-  certbot:
-    image: certbot/certbot
-    volumes:
-      - certbot_www:/var/www/certbot
-      - letsencrypt:/etc/letsencrypt
+  # certbot:
+  #   image: certbot/certbot
+  #   volumes:
+  #     - certbot_www:/var/www/certbot
+  #     - letsencrypt:/etc/letsencrypt
 
 volumes:
-  certbot_www:
-  letsencrypt:
+  # certbot_www:
+  # letsencrypt:
   postgres_data:
 
   

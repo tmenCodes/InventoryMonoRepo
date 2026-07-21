@@ -86,7 +86,7 @@ public class Program
             imsDbContext.Database.Migrate();
             imsDbProjectionsContext.Database.Migrate();
 
-            if (imsDbHasPendingMigrations && app.Environment.IsDevelopment())
+            if (imsDbHasPendingMigrations)
             {
                 string departmentsPath = Path.Combine(imsDbSeedDataPath, "DepartmentsData.sql");
                 string departmentsSql = File.ReadAllText(departmentsPath);
@@ -112,7 +112,7 @@ public class Program
                 imsDbContext.Database.ExecuteSqlRaw(eventsModifiedSql.ToString());
             }
 
-            if (imsDbProjectionsHasPendingMigrations && app.Environment.IsDevelopment())
+            if (imsDbProjectionsHasPendingMigrations)
             {
                 string itemQuantityProjectionsPath = Path.Combine(imsDbProjectionsSeedDataPath, "ItemQuantityProjectionsData.sql");
                 string itemQuantityProjectionsSql = File.ReadAllText(itemQuantityProjectionsPath);
