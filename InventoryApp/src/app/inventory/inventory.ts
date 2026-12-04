@@ -6,7 +6,7 @@ import { DataAccessService } from '../services/data-access.service';
 import { InventoryService } from '../services/inventory.service';
 import { HttpClient } from '@angular/common/http';
 import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
-import { environment } from '../../environments/environment';
+import { backend } from '../shared/api';
 
 import { tap, switchMap, filter, takeUntil, map } from 'rxjs';
 import { DatePipe } from '@angular/common';
@@ -243,7 +243,7 @@ export class Inventory implements OnDestroy {
       },
     };
 
-    const url = `${environment.apiBaseUrl}/Departments/${this.updateItemsEvent.departmentId}/Items/${this.updateItemsEvent.itemId}/events`;
+    const url = `${backend}/Departments/${this.updateItemsEvent.departmentId}/Items/${this.updateItemsEvent.itemId}/events`;
     console.log(url);
     this.http.post(url, this.updateItemsEvent.itemTypeUpdate).subscribe({
       next: (response) => {

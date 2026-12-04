@@ -10,14 +10,14 @@ import { ItemNotificationProjection } from '../models/item-notification-projecti
 import { HttpRequestState } from '../shared/http/http-request-state';
 import { DepartmentRelationships } from '../models/link-retriever.interface';
 import { HttpHeaders } from '@angular/common/http';
-import { environment } from '../../environments/environment';
+import { backend } from '../shared/api';
 
 export interface SearchResultItem {
   item: Item;
   department: Department;
 }
 
-const HTTP_URL_BASE = environment.apiBaseUrl;
+const HTTP_URL_BASE = backend;
 interface IDepartmentResponse {
   departments: Department[];
 }

@@ -113,7 +113,7 @@ An Angular 20 app using standalone components and server-side rendering (`@angul
 - `Graph/` – Chart.js dashboard charts
 - `shared/` – navigation config, toast notifications, chart theme, shared styles
 
-The API base URL is set in `src/environments/environment*.ts` (`apiBaseUrl`).
+The API base URL is the `backend` constant in `src/app/shared/api.ts`.
 
 | Updating an item | Order summary |
 | --- | --- |
@@ -174,7 +174,7 @@ npm install
 npm start          # http://localhost:4200
 ```
 
-In development, `apiBaseUrl` points at `http://localhost/backend/api` (the Docker stack). Change it in `src/environments/environment.ts` to target another API.
+The `backend` constant in `src/app/shared/api.ts` points at `http://localhost/backend/api` (the Docker stack) for every build. Change it there to target another API, including before a production deploy.
 
 Other scripts:
 
@@ -197,5 +197,5 @@ The stack is HTTP-only for now. When a domain certificate is available, keep `ng
    docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
    ```
 
-3. **`InventoryApp/src/environments/environment.prod.ts`**: switch `apiBaseUrl` to `https://`.
+3. **`InventoryApp/src/app/shared/api.ts`**: point `backend` at the `https://` domain.
 4. **`IMSBack/src/IMS.API/Configuration/Services/Cors.cs`**: check that `prodHostOriginsAllowed` lists the full `https://` origin, including `.com`.
