@@ -7,7 +7,7 @@ A full-stack inventory management system for tracking lab supplies by department
 | [`IMSBack/`](IMSBack) | REST API | .NET 9, ASP.NET Core, EF Core, PostgreSQL, MediatR, Hangfire |
 | [`InventoryApp/`](InventoryApp) | Web client | Angular 20 (SSR), Bootstrap 5, Chart.js |
 
-Live demo: <https://inventorymanagement.tonymdesigns.com>
+Live demo: <http://inventorymanagement.tonymdesigns.com>
 
 ![Dashboard](InventoryApp/screenshot/home.png)
 
@@ -18,19 +18,17 @@ Live demo: <https://inventorymanagement.tonymdesigns.com>
 ```
                     ┌──────────────────────────── Docker Compose ────────────────────────────┐
                     │                                                                        │
-  Browser ──► nginx (80/443) ──┬──  /          ──► angular-ssr  (Node/Express, :4000)        │
+  Browser ──► nginx (80)     ──┬──  /          ──► angular-ssr  (Node/Express, :4000)        │
                     │          └──  /backend/  ──► dotnet-api   (ASP.NET Core, :8080)        │
                     │                                   │                                    │
                     │                                   ▼                                    │
                     │                           postgres_server (:5432)                      │
                     │                             ├── IMSDb              (write side)        │
                     │                             └── IMSDbProjections   (read side)         │
-                    │                                                                        │
-                    │  certbot ── renews Let's Encrypt certificates for nginx                │
                     └────────────────────────────────────────────────────────────────────────┘
 ```
 
-nginx is the only public entry point. Requests to `/backend/*` are proxied to the API with the prefix stripped, so the frontend calls `https://<host>/backend/api/...`.
+nginx is the only public entry point. Requests to `/backend/*` are proxied to the API with the prefix stripped, so the frontend calls `http://<host>/backend/api/...`. The stack currently serves HTTP only; see [Adding HTTPS later](#adding-https-later).
 
 ---
 
@@ -128,24 +126,19 @@ The API base URL is set in `src/environments/environment*.ts` (`apiBaseUrl`).
 ### Run everything with Docker
 
 1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop/).
-2. Create a `.env` file in the repository root:
+2. Create your `.env` from the template and set a real password:
 
-   ```env
-   DB_USER=postgres
-   DB_PASSWORD=change-me
-   DB_PORT=5432
-   DB_NAME_1=IMSDb
-   DB_NAME_2=IMSDbProjections
+   ```bash
+   cp .env.example .env
    ```
 
-3. Make sure `nginx.conf` exists in the repository root (it is mounted into the nginx container).
-4. Start the stack:
+3. Start the stack:
 
    ```bash
    docker compose up --build
    ```
 
-5. Open <http://localhost>. The API is reachable at <http://localhost/backend/api/Departments>.
+4. Open <http://localhost>. The API is reachable at <http://localhost/backend/api/Departments>.
 
 ### Run the backend locally
 
@@ -181,7 +174,7 @@ npm install
 npm start          # http://localhost:4200
 ```
 
-Point `apiBaseUrl` in `src/environments/environment.ts` at your local API if you are not using the hosted one.
+In development, `apiBaseUrl` points at `http://localhost/backend/api` (the Docker stack). Change it in `src/environments/environment.ts` to target another API.
 
 Other scripts:
 
@@ -190,3 +183,19 @@ npm run build      # production build with SSR output in dist/
 npm test           # unit tests (Karma + Jasmine)
 npm run e2e        # end-to-end tests (Playwright)
 ```
+
+---
+
+## Adding HTTPS later
+
+The stack is HTTP-only for now. When a domain certificate is available, keep `nginx.conf` as the local HTTP config and add a production layer on top:
+
+1. **`nginx/prod.conf`**: on port 80, keep the `/.well-known/acme-challenge/` location and redirect everything else with `return 301 https://$host$request_uri;`. Add a `listen 443 ssl` server block with the Let's Encrypt certificate paths and the same `/` and `/backend/` proxies.
+2. **`docker-compose.prod.yml`**: override nginx to mount `nginx/prod.conf`, publish ports `80` and `443`, and mount the certificate volumes read-only. Add a `certbot` service with the certificate volume mounted read-write so it can renew. Run production with:
+
+   ```bash
+   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+   ```
+
+3. **`InventoryApp/src/environments/environment.prod.ts`**: switch `apiBaseUrl` to `https://`.
+4. **`IMSBack/src/IMS.API/Configuration/Services/Cors.cs`**: check that `prodHostOriginsAllowed` lists the full `https://` origin, including `.com`.
