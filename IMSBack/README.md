@@ -20,7 +20,7 @@ Deployed dev environment [https://ims-dev.up.railway.app/api/Departments](https:
     e. In the field for "Environment Variables" you need to create two new entries. Note that you need to escape ```=``` characters with a forward slash (```/```).
       * ```ConnectionStrings__IMSConnectionString=Server/=localhost;Port/=5432;Database/=IMSDb;User Id/=postgres;Password/={YOUR_PASSWORD_GOES_HERE}```  
       * ```ConnectionStrings__IMSProjectionsConnectionString=Server/=localhost;Port/=5432;Database/=IMSDbProjections;User Id/=postgres;Password/={YOUR_PASSWORD_GOES_HERE}```
-    f. or ignore e, and attempt to add values in the appsettings.json file, 
+    f. Or skip e and edit `ConnectionStrings` in `src/IMS.API/appsettings.json` (defaults to `localhost:5433`, user `postgres`). Environment variables from e override `appsettings.json`. Connection strings in `launchSettings.json` outside `environmentVariables` are ignored.
 
 5. Apply Entity Framework Core migrations to each database.
     * open the Package Manager Console in Visual Studio. Ensure the default project is set to "IMS.API"

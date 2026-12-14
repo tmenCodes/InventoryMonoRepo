@@ -19,9 +19,6 @@ namespace IMS.Infrastructure
 {
     public static class PersistenceServiceRegistration
     {
-        //connecton strings here 
-      //  const string IMS_CONNECTION_STRING="Server/=localhost;Port/=5432;Database/=IMSDb;User/=postgres;Password/=postgres"; 
-       // const string IMS_PROJECTIONS_CONNECTION_STRING="Server/=localhost;Port/=5432;Database/=IMSDbProjections;User/=postgres;Password/=postgrs";
        const string IMS_CONNECTION_STRING = "IMSConnectionString";
         const string IMS_PROJECTIONS_CONNECTION_STRING = "IMSProjectionsConnectionString";
      

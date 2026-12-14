@@ -24,11 +24,7 @@
       "launchBrowser": true,
       "launchUrl": "swagger",
       "environmentVariables": {
-        "ASPNETCORE_ENVIRONMENT": "Development",    
-        "IMSConnectionString": "Server=localhost;Port=5432;Database=IMSDb;User=postgres;Password=postgres;",
-        "IMSProjectionsConnectionString":"Server=localhost;Port=5432;Database=IMSDbProjections;User=postgres;Password=postgres;",
-          "IMS_DATABASE_URL": "whatupdude;"
-        
+        "ASPNETCORE_ENVIRONMENT": "Development"
       }
     },
     "Docker": {
@@ -40,9 +36,5 @@
       "publishAllPorts": false,
       "useSSL": true
     }
-  },
-  "ConnectionStrings": {
-    "IMSConnectionString": "Server=localhost;Port=5432;Database=IMSDb;User=postgres;Password=postgres;",
-    "IMSProjectionsConnectionString":"Server=localhost;Port=5432;Database=IMSDbProjections;User=postgres;Password=postgres;"
   }
 }

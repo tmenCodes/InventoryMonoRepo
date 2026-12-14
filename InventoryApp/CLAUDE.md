@@ -19,7 +19,7 @@ This is an Angular 20 **inventory management system** for departments (e.g., Che
 
 ### Backend Communication
 
-The frontend talks to a C# REST API via `DataAccessService`. The API follows **HATEOAS** — responses include `links` arrays that the frontend follows for subsequent requests. Models implement `ILinkRetriever` (`getLinkFor(relationship, method?)`) to extract these URLs. The base URL is the `backend` constant in `src/app/shared/api.ts` (`http://localhost/backend/api`, the nginx route in the Docker stack). There are no environment files, so every build uses this value.
+The frontend talks to a C# REST API via `DataAccessService`. The API follows **HATEOAS** — responses include `links` arrays that the frontend follows for subsequent requests. Models implement `ILinkRetriever` (`getLinkFor(relationship, method?)`) to extract these URLs. The base URL is the `backend` constant in `src/app/shared/api.ts` (the relative path `/api`). Under `ng serve`, `proxy.conf.json` forwards `/api` to `https://localhost:7241`. In Docker, nginx routes `/api` to the API container. There are no environment files, so every build uses this value.
 
 For local development, `Department.getLoadingDefault()` returns a hardcoded Chemistry department with localhost-based HATEOAS links.
 

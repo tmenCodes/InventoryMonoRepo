@@ -19,7 +19,7 @@ Live demo: <http://inventorymanagement.tonymdesigns.com>
                     ┌──────────────────────────── Docker Compose ────────────────────────────┐
                     │                                                                        │
   Browser ──► nginx (80)     ──┬──  /          ──► angular-ssr  (Node/Express, :4000)        │
-                    │          └──  /backend/  ──► dotnet-api   (ASP.NET Core, :8080)        │
+                    │          └──  /api/      ──► dotnet-api   (ASP.NET Core, :8080)        │
                     │                                   │                                    │
                     │                                   ▼                                    │
                     │                           postgres_server (:5432)                      │
@@ -28,7 +28,7 @@ Live demo: <http://inventorymanagement.tonymdesigns.com>
                     └────────────────────────────────────────────────────────────────────────┘
 ```
 
-nginx is the only public entry point. Requests to `/backend/*` are proxied to the API with the prefix stripped, so the frontend calls `http://<host>/backend/api/...`. The stack currently serves HTTP only; see [Adding HTTPS later](#adding-https-later).
+nginx is the only public entry point. Requests to `/api/*` are proxied to the API unchanged, so the frontend calls `http://<host>/api/...`. nginx sends `X-Forwarded-Proto`, which the API uses to build its HATEOAS links. The stack currently serves HTTP only; see [Adding HTTPS later](#adding-https-later).
 
 ---
 
@@ -138,7 +138,7 @@ The API base URL is the `backend` constant in `src/app/shared/api.ts`.
    docker compose up --build
    ```
 
-4. Open <http://localhost>. The API is reachable at <http://localhost/backend/api/Departments>.
+4. Open <http://localhost>. The API is reachable at <http://localhost/api/Departments>.
 
 ### Run the backend locally
 
@@ -174,7 +174,7 @@ npm install
 npm start          # http://localhost:4200
 ```
 
-The `backend` constant in `src/app/shared/api.ts` points at `http://localhost/backend/api` (the Docker stack) for every build. Change it there to target another API, including before a production deploy.
+The `backend` constant in `src/app/shared/api.ts` is the relative path `/api` for every build. Under `npm start`, `proxy.conf.json` forwards `/api` to the API at `https://localhost:7241`, so run the backend locally first. In Docker, nginx routes `/api` to the API container.
 
 Other scripts:
 
@@ -190,7 +190,7 @@ npm run e2e        # end-to-end tests (Playwright)
 
 The stack is HTTP-only for now. When a domain certificate is available, keep `nginx.conf` as the local HTTP config and add a production layer on top:
 
-1. **`nginx/prod.conf`**: on port 80, keep the `/.well-known/acme-challenge/` location and redirect everything else with `return 301 https://$host$request_uri;`. Add a `listen 443 ssl` server block with the Let's Encrypt certificate paths and the same `/` and `/backend/` proxies.
+1. **`nginx/prod.conf`**: on port 80, keep the `/.well-known/acme-challenge/` location and redirect everything else with `return 301 https://$host$request_uri;`. Add a `listen 443 ssl` server block with the Let's Encrypt certificate paths and the same `/` and `/api/` proxies.
 2. **`docker-compose.prod.yml`**: override nginx to mount `nginx/prod.conf`, publish ports `80` and `443`, and mount the certificate volumes read-only. Add a `certbot` service with the certificate volume mounted read-write so it can renew. Run production with:
 
    ```bash

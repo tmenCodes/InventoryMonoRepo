@@ -4,7 +4,6 @@ namespace IMS.API.Utilities
 {
     public static class HttpUtils
     {
-        private const string REQUEST_SCHEME = "https";
         private const string SCHEME_SEPARATOR = "://";
         public static IServiceProvider Instance { get; set; }
          
@@ -14,14 +13,16 @@ namespace IMS.API.Utilities
             return env.EnvironmentName;
         }
         
+        /// <summary>
+        /// Builds the absolute URI the client used for this request. Behind nginx, <c>Scheme</c> and
+        /// <c>PathBase</c> come from the forwarded headers (see <c>AddForwardedHeaderOptions</c>).
+        /// </summary>
         public static Uri GetUri(HttpRequest httpRequest)
         {
             UriBuilder uriBuilder;
             string uri;
-   
-            //needed to add /backend for the reverse proxy server to serve these routes- these routes will disable locally
-           uri = REQUEST_SCHEME + SCHEME_SEPARATOR + httpRequest.Host + "/backend" +  httpRequest.Path;
-        //    uri = REQUEST_SCHEME + SCHEME_SEPARATOR + httpRequest.Host  +  httpRequest.Path;
+
+            uri = httpRequest.Scheme + SCHEME_SEPARATOR + httpRequest.Host + httpRequest.PathBase + httpRequest.Path;
             uriBuilder = new UriBuilder(uri);
 
             return uriBuilder.Uri;

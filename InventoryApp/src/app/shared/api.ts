@@ -1,2 +1,2 @@
-/** Base URL of the IMS backend API, shared by every build. */
-export const backend = 'http://localhost/backend/api';
+/** Base URL of the IMS backend API. Routed by nginx in Docker and by proxy.conf.json under `ng serve`. */
+export const backend = '/api';

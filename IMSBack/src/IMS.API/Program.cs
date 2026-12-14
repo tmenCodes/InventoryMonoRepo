@@ -43,8 +43,10 @@ public class Program
         builder.Services.AddPersistenceService(builder.Configuration);
         builder.Services.AddApplicationServices();
         builder.Services.AddCorsPolicies();
+        builder.Services.AddForwardedHeaderOptions();
 
         var app = builder.Build();
+        app.UseForwardedHeaders();
 
         // Configure the HTTP request pipeline.
         if (app.Environment.IsDevelopment())
@@ -80,8 +82,8 @@ public class Program
             string imsDbSeedDataPath = Path.Combine(seedDataPath, "IMSDb");
             string imsDbProjectionsSeedDataPath = Path.Combine(seedDataPath, "IMSDbProjections");
 
-            imsDbContext.Database.Migrate();
-            imsDbProjectionsContext.Database.Migrate();
+            //imsDbContext.Database.Migrate();
+           // imsDbProjectionsContext.Database.Migrate();
 
             if (!imsDbContext.Departments.Any())
             {
